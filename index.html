@@ -38,487 +38,684 @@ try{ new MutationObserver(function(){ _ensure(); }).observe(document.documentEle
 setTimeout(function(){ if(window.__hideBoot) window.__hideBoot(); },15000);
 window.__hideBoot=function(){ if(window.__bootDone) return; window.__bootDone=1; clearInterval(_iv); var d=document.getElementById('__boot'); if(!d) return; d.className='off'; setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); },500); };
 }catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Monetia Accounts — Conciliador de Contas</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <style>
+  /* =====================================================================
+     Monetia Accounts — desenho 2026-12
+     Três passos em sequência (o que fazer → ficheiros → opções), um botão
+     principal, e o resultado como o fecho de uma conta: saldo em aberto em
+     grande e a barra do que ficou conciliado.
+     Letra do sistema (San Francisco no iPhone e no Mac), números tabulares.
+     ===================================================================== */
   :root{
-    --bg:#eff0f2; --card:#fafbfc; --ink:#1e2837; --muted:#6b7688; --faint:#98a1b0;
-    --line:rgba(30,40,55,.15); --accent:#b1b7be; --accent-ink:#3d4654;
-    --pos:#16a34a; --neg:#dc2626;
-    --chip:#e9ebee; --hoverchip:#e2e5e9; --thbg:#edeff2; --dropbg:#fafbfc;
-    --ok-bg:#eef6f0; --no-bg:#fbf0ee; --ok-ink:#16a34a; --no-ink:#dc2626;
-    --brand:var(--accent); --brand-dark:#a6adb5; --brand-soft:#e6e8ec;
-    --calloutA-bg:#f2f3f6; --calloutA-bd:var(--line);
-    --calloutB-bg:#f2f3f6; --calloutB-bd:var(--line);
-    --drop-bd:#2f7ff0; --drop-bg:#fbfdff; --drop-bd2:#1a66d9; --drop-bg2:#f0f6ff; --drop-ink:#2f7ff0;
-    --f-text:'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    --f-head:'Space Grotesk',var(--f-text);
-    --f-num:'JetBrains Mono',ui-monospace,Consolas,monospace;
+    --bg:#f3f3f5; --card:#ffffff; --raised:#f7f7f9; --ink:#1b1c1f; --muted:#6c6d74; --faint:#9a9ba2;
+    --line:#e3e3e8; --line2:#d3d3da;
+    --accent:#26272b; --accent-ink:#ffffff; --focus:#2f6fe8;
+    --pos:#1d7f4a; --neg:#b8461b;
+    --chip:#efeff2; --hoverchip:#e6e6ea; --thbg:#f6f6f8; --dropbg:#fafafb;
+    --ok-bg:#eef6f1; --no-bg:#fbf1ec; --ok-ink:#1d7f4a; --no-ink:#b8461b;
+    --brand:var(--accent); --brand-dark:#111214; --brand-soft:#ececf0;
+    --calloutA-bg:#f6f6f8; --calloutA-bd:var(--line);
+    --calloutB-bg:#fdf5ee; --calloutB-bd:#f1dcc8;
+    --drop-bd:#c5c6cd; --drop-bg:#fafafb; --drop-bd2:#26272b; --drop-bg2:#f2f2f5; --drop-ink:#1b1c1f;
+    --shadow:0 1px 2px rgba(20,21,26,.04),0 6px 24px -12px rgba(20,21,26,.10);
+    --f-text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --f-head:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --f-num:var(--f-text);
+    --r:14px; --r-sm:10px;
   }
   /* ---------- TEMA AZUL ---------- */
   [data-theme="azul"]{
-    --bg:#f3f6fc; --card:#ffffff; --ink:#1c2531; --muted:#6a7482; --faint:#98a1b0;
-    --line:#e2e8f3; --accent:#1f6fe0; --accent-ink:#ffffff;
-    --pos:#16a34a; --neg:#dc2626;
-    --chip:#eef2fb; --hoverchip:#e2e9f8; --thbg:#eef2fa; --dropbg:#fbfdff;
-    --ok-bg:#e6f4ea; --no-bg:#fdece4; --ok-ink:#2f8f4e; --no-ink:#c05621;
-    --brand:var(--accent); --brand-dark:#1553b3; --brand-soft:#eaf1fe;
-    --calloutA-bg:#eef5ff; --calloutA-bd:#cfe0fb;
-    --calloutB-bg:#fff7ed; --calloutB-bd:#fcd9b6;
-    --drop-bd:#2f7ff0; --drop-bg:#fbfdff; --drop-bd2:#1a66d9; --drop-bg2:#f0f6ff; --drop-ink:#2f7ff0;
+    --bg:#f1f5fb; --card:#ffffff; --raised:#f6f9fe; --ink:#14233b; --muted:#5d6b80; --faint:#93a0b3;
+    --line:#dfe6f1; --line2:#cad5e6;
+    --accent:#1f6fe0; --accent-ink:#ffffff; --focus:#1f6fe0;
+    --pos:#1d7f4a; --neg:#c0501c;
+    --chip:#ebf1fb; --hoverchip:#dfe8f8; --thbg:#f3f7fd; --dropbg:#f9fbff;
+    --ok-bg:#e9f5ee; --no-bg:#fdf0e8; --ok-ink:#1d7f4a; --no-ink:#c0501c;
+    --brand:var(--accent); --brand-dark:#1553b3; --brand-soft:#e7effd;
+    --calloutA-bg:#eef4fe; --calloutA-bd:#d3e2fb;
+    --calloutB-bg:#fff6ec; --calloutB-bd:#f8dcbc;
+    --drop-bd:#b9cbea; --drop-bg:#f9fbff; --drop-bd2:#1f6fe0; --drop-bg2:#eef4ff; --drop-ink:#1f6fe0;
+    --shadow:0 1px 2px rgba(20,40,80,.05),0 8px 26px -14px rgba(20,50,110,.18);
   }
   /* ---------- TEMA ESCURO ---------- */
   [data-theme="escuro"]{
-    --bg:#161a20; --card:#1d222a; --ink:#e8ebf0; --muted:#98a1b0; --faint:#78828f;
-    --line:rgba(255,255,255,.10); --accent:#b1b7be; --accent-ink:#1c2229;
-    --pos:#3fbf72; --neg:#f0714f;
-    --chip:#262c36; --hoverchip:#30374350; --thbg:#222831; --dropbg:#1a1f27;
-    --ok-bg:#17281d; --no-bg:#2c1f18; --ok-ink:#3fbf72; --no-ink:#f0714f;
-    --brand:var(--accent); --brand-dark:#c3c9cf; --brand-soft:#2a313b;
-    --calloutA-bg:#1a2029; --calloutA-bd:rgba(255,255,255,.10);
-    --calloutB-bg:#221c15; --calloutB-bd:rgba(255,255,255,.10);
-    --drop-bd:#4d8dff; --drop-bg:#182029; --drop-bd2:#6ba0ff; --drop-bg2:#1d2733; --drop-ink:#6ba0ff;
+    --bg:#0f1114; --card:#17191d; --raised:#1d2025; --ink:#ececef; --muted:#9d9fa7; --faint:#71737b;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --accent:#ececef; --accent-ink:#111214; --focus:#7aa7ff;
+    --pos:#4cc584; --neg:#f08a5d;
+    --chip:#23262c; --hoverchip:#2b2e35; --thbg:#1b1e23; --dropbg:#15171b;
+    --ok-bg:#15261c; --no-bg:#2b1d16; --ok-ink:#4cc584; --no-ink:#f08a5d;
+    --brand:var(--accent); --brand-dark:#ffffff; --brand-soft:#23262c;
+    --calloutA-bg:#1b1e23; --calloutA-bd:rgba(255,255,255,.08);
+    --calloutB-bg:#241c16; --calloutB-bd:rgba(255,255,255,.08);
+    --drop-bd:rgba(255,255,255,.18); --drop-bg:#15171b; --drop-bd2:#ececef; --drop-bg2:#1b1e23; --drop-ink:#ececef;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -16px rgba(0,0,0,.6);
+    color-scheme:dark;
   }
-  [data-theme="escuro"] .callout code,[data-theme="escuro"] .manual code{background:#0d1117;color:#e8ebf0}
-  [data-theme="escuro"] input[type=range]{background:#39414d}
-  [data-theme="escuro"] .inp:focus{border-color:var(--accent)}
+  [data-theme="escuro"] .callout code,[data-theme="escuro"] .manual code{background:#0b0c0e;color:#ececef}
+  [data-theme="escuro"] input[type=range]{background:#33363d}
   [data-theme="escuro"] .logo-img{outline:1px solid rgba(255,255,255,.10);outline-offset:-1px}
+
   *{box-sizing:border-box}
-  body{margin:0;font-family:var(--f-text);font-weight:500;background:var(--bg);color:var(--ink);
-    font-size:13.5px;line-height:1.5}
-  .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-    padding:10px 22px;background:var(--card);border-bottom:.8px solid var(--line)}
-  .brand{display:flex;line-height:1}
-  .logo-img{width:42px;height:42px;display:block;border-radius:8px}
-  .logo-txt{font-family:var(--f-head);font-size:18px;font-weight:600;color:var(--ink);line-height:1.1}
-  .logo-sub{font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
-  .topbar-actions{display:flex;gap:8px;align-items:center}
-  .langs{display:flex;gap:3px;background:var(--chip);border-radius:8px;padding:3px}
-  .lang{border:none;background:transparent;padding:5px 10px;border-radius:6px;font-size:12px;
-    font-family:var(--f-text);font-weight:600;color:var(--muted);cursor:pointer;transition:.15s}
-  .lang:hover{background:var(--hoverchip)}
-  .lang.active{background:var(--accent-grad,var(--accent));color:var(--accent-ink)}
-  .wrap{padding:18px 22px 34px;max-width:1120px;margin:0 auto}
-  .hero{margin:2px 0 16px}
-  .hero h1{margin:0;font-family:var(--f-head);font-size:19px;font-weight:600;letter-spacing:0}
-  .hero p{margin:6px 0 0;font-size:13px;color:var(--muted);text-align:justify;text-justify:inter-word}
-  .card{background:var(--card);border:.8px solid var(--line);border-radius:16px;padding:20px;
-    margin-bottom:18px;box-shadow:none}
-  .sec-head{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;
-    font-family:var(--f-head);font-weight:600;font-size:15px;color:var(--ink);
-    padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:14px}
-  .sec-head .chev{margin-left:auto;color:var(--faint);transition:.18s}
-  .card.closed .sec-body{display:none}
-  .card.closed .sec-head{border-bottom:none;margin-bottom:0;padding-bottom:0}
-  .card.closed .sec-head .chev{transform:rotate(-90deg)}
-  .drop{border:1.5px dashed var(--drop-bd);border-radius:10px;padding:22px;text-align:center;cursor:pointer;
-    transition:.15s;background:var(--drop-bg)}
-  .drop:hover,.drop.hover{border-color:var(--drop-bd2);background:var(--drop-bg2)}
-  .drop .big{font-size:0;color:var(--faint)}
-  .drop b{color:var(--drop-ink)}
-  .drop .sub{font-size:12px;color:var(--muted);margin-top:6px}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .btn{background:var(--accent-grad,var(--accent));color:var(--accent-ink);border:none;border-radius:10px;padding:8px 14px;
-    font-family:var(--f-text);font-size:13px;font-weight:600;cursor:pointer;transition:.15s;height:34px;
-    display:inline-flex;align-items:center;gap:7px}
-  .btn:hover{filter:brightness(.96)}
-  .btn.ghost{background:var(--card);color:var(--muted);border:.8px solid var(--line)}
-  .btn.ghost:hover{background:var(--chip);color:var(--ink)}
-  .btn:disabled{opacity:.5;cursor:not-allowed}
-  select{padding:7px 10px;border:.8px solid var(--line);border-radius:10px;background:var(--card);
-    font-size:13px;color:var(--ink);font-family:var(--f-text);height:34px}
-  .fld{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-weight:600;cursor:help}
-  .fld-l{display:inline-flex;align-items:center;gap:5px}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--f-text);font-weight:400;background:var(--bg);color:var(--ink);
+    font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  td.tnum,.legend .v,#qr-tbl td.money{font-variant-numeric:tabular-nums}
+  b,strong{font-weight:600}
+  button{font:inherit}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .hidden{display:none !important}
+  .muted{color:var(--muted)}
+  .mono{font-family:var(--f-num);font-weight:600;font-variant-numeric:tabular-nums}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .ic{vertical-align:-3px;flex:0 0 auto}
+
+  /* ---------- barra de topo ---------- */
+  .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px max(20px,calc((100vw - 1080px)/2));background:color-mix(in srgb,var(--bg) 82%,transparent);
+    -webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);
+    border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;line-height:1;min-width:0}
+  .logo-img{width:34px;height:34px;display:block;border-radius:9px}
+  .logo-txt{font-family:var(--f-head);font-size:16px;font-weight:600;letter-spacing:-.2px;color:var(--ink)}
+  .logo-sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .topbar-actions{display:flex;gap:6px;align-items:center}
+  .iconbtn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;
+    border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+  .iconbtn:hover{background:var(--chip);color:var(--ink)}
+  .langs{display:flex;gap:2px;background:var(--chip);border-radius:10px;padding:3px}
+  .lang{border:none;background:transparent;padding:5px 9px;border-radius:7px;font-size:12px;
+    font-weight:600;color:var(--muted);cursor:pointer;transition:.15s}
+  .lang:hover{color:var(--ink)}
+  .lang.active{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  [data-theme="escuro"] .lang.active{background:#33363d}
+  #btn-instr{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card);
+    color:var(--ink);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+  #btn-instr:hover{background:var(--chip)}
   .thwrap{position:relative;display:inline-flex}
-  .thmenu{position:absolute;top:calc(100% + 6px);right:0;background:var(--card);border:1px solid var(--line);
-    border-radius:11px;box-shadow:0 12px 30px rgba(15,25,45,.18);padding:5px;z-index:40;min-width:150px}
-  .thmenu.hidden{display:none}
-  .thopt{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;
-    font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .thmenu{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;box-shadow:0 16px 40px -12px rgba(15,20,30,.28);padding:5px;z-index:40;min-width:160px}
+  .thopt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;
+    font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap}
   .thopt:hover{background:var(--chip)}
-  .thopt.sel{background:var(--accent);color:var(--accent-ink)}
-  .thdot{width:13px;height:13px;border-radius:50%;flex:0 0 auto}
-  .tip{display:inline-flex;align-items:center;cursor:pointer;padding:2px;border-radius:50%;transition:.15s}
+  .thopt.sel{background:var(--chip);font-weight:600}
+  .thopt.sel::after{content:"✓";margin-left:auto;color:var(--muted)}
+  .thdot{width:14px;height:14px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+
+  /* ---------- página ---------- */
+  .wrap{padding:34px 20px 56px;max-width:1080px;margin:0 auto}
+  .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 26px}
+  .hero h1{margin:0;font-family:var(--f-head);font-size:30px;line-height:1.12;font-weight:700;letter-spacing:-.6px}
+  .hero p{margin:10px 0 0;font-size:15px;color:var(--muted);max-width:62ch;line-height:1.55}
+  .privacy{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;font-size:12.5px;color:var(--muted);
+    padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+  .privacy svg{color:var(--pos)}
+
+  /* ---------- passos ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:22px 24px;margin-bottom:14px}
+  .step{display:grid;grid-template-columns:34px 1fr;gap:4px 16px}
+  .step-n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line2);margin-top:1px}
+  .step-h{font-family:var(--f-head);font-size:17px;font-weight:600;letter-spacing:-.2px;margin:2px 0 0;line-height:1.3}
+  .step-d{grid-column:2;font-size:13.5px;color:var(--muted);margin:2px 0 14px;max-width:70ch}
+  .step-b{grid-column:2;min-width:0}
+  .step-h .tip{margin-left:4px;vertical-align:-1px}
+
+  /* ferramentas (passo 1) */
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+    padding:14px 15px 15px;border-radius:12px;border:1px solid var(--line2);background:var(--card);
+    color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+  .tool:hover{border-color:var(--faint);background:var(--raised)}
+  .tool .ti{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    background:var(--chip);color:var(--ink);margin-bottom:6px}
+  .tool b{font-size:14px;font-weight:600}
+  .tool span.d{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .tool[aria-checked="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--card)}
+  .tool[aria-checked="true"] .ti{background:var(--accent);color:var(--accent-ink)}
+  .tool[aria-checked="true"]::after{content:"";position:absolute;top:13px;right:13px;width:16px;height:16px;border-radius:50%;
+    background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.2 4.7-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+  [data-theme="escuro"] .tool[aria-checked="true"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.2 4.7-4.8' fill='none' stroke='%23111214' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  #action{display:none}
+
+  /* zona de largar */
+  .drop{border:1.5px dashed var(--drop-bd);border-radius:12px;padding:26px 18px;text-align:center;cursor:pointer;
+    transition:.15s;background:var(--drop-bg);display:flex;flex-direction:column;align-items:center;gap:6px}
+  .drop:hover,.drop.hover{border-color:var(--drop-bd2);background:var(--drop-bg2)}
+  .drop .big{width:42px;height:42px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;color:var(--ink);margin-bottom:4px}
+  .drop .big svg{width:20px;height:20px}
+  .drop>div:not(.big):not(.sub){font-size:14.5px;color:var(--ink)}
+  .drop b{color:var(--drop-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .drop .sub{font-size:12.5px;color:var(--muted)}
+  .drop .sub b{color:inherit;text-decoration:none}
+
+  /* opções (passo 3) */
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .fld{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:500;min-width:0}
+  .fld-l{display:inline-flex;align-items:center;gap:4px}
+  .fld .dd-wrap{display:flex;gap:6px;align-items:center}
+  .adv{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+  .adv summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--muted);
+    padding:4px 0;user-select:none}
+  .adv summary::-webkit-details-marker{display:none}
+  .adv summary:hover{color:var(--ink)}
+  .adv summary svg{transition:transform .18s}
+  .adv[open] summary svg{transform:rotate(90deg)}
+  .adv .row{margin-top:10px}
+  .adv .hintv{font-size:12px;color:var(--faint);margin-left:6px;font-weight:400}
+
+  /* barra de ação */
+  .actionbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .actionbar .sp{flex:1 1 auto}
+  .btn{background:var(--accent-grad,var(--accent));color:var(--accent-ink);border:1px solid transparent;border-radius:10px;padding:0 16px;
+    font-size:14px;font-weight:600;cursor:pointer;transition:filter .15s,background .15s,transform .05s;height:40px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:active{transform:translateY(1px)}
+  [data-theme="escuro"] .btn:not(.ghost):hover{filter:brightness(.92)}
+  .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line2);font-weight:500}
+  .btn.ghost:hover{background:var(--chip);filter:none}
+  .btn.quiet{background:transparent;border-color:transparent;color:var(--muted);font-weight:500;padding:0 10px}
+  .btn.quiet:hover{background:var(--chip);color:var(--ink);filter:none}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .btn svg{flex:0 0 auto}
+  #run{min-width:150px}
+  .run-pulse{animation:runp 1.6s ease-in-out infinite}
+  @keyframes runp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 35%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 0%,transparent)}}
+  @media (prefers-reduced-motion:reduce){.run-pulse{animation:none}}
+
+  select{padding:0 10px;border:1px solid var(--line2);border-radius:10px;background:var(--card);
+    font-size:13.5px;color:var(--ink);font-family:var(--f-text);height:38px}
+  .tip{display:inline-flex;align-items:center;cursor:pointer;padding:3px;border-radius:50%;transition:.15s}
   .tip:hover{background:var(--chip)}
-  .tipbox{position:fixed;z-index:2147482000;background:#1e2837;color:#f2f5f9;padding:10px 12px;
-    border-radius:10px;font-size:11.8px;font-weight:500;line-height:1.5;text-align:left;
-    box-shadow:0 10px 28px rgba(15,25,45,.3);display:none;pointer-events:none}
+  .tipbox{position:fixed;z-index:2147482000;background:#1d1e22;color:#f0f0f3;padding:11px 13px;
+    border-radius:11px;font-size:12.5px;font-weight:400;line-height:1.5;text-align:left;
+    box-shadow:0 14px 34px -10px rgba(0,0,0,.45);display:none;pointer-events:none}
   .tipbox b{color:#fff}
   .info-ic{color:var(--faint);flex:0 0 auto}
-  .chk{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:.8px solid var(--line);
-    border-radius:10px;background:var(--card);font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer}
-  .chk:hover{border-color:var(--accent)}
-  .chk input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+  .chk{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--line2);
+    border-radius:10px;background:var(--card);font-size:13px;font-weight:500;color:var(--ink);cursor:pointer}
+  .chk:hover{background:var(--chip)}
+  .chk input{accent-color:var(--accent);width:16px;height:16px;cursor:pointer;margin:0}
+
+  /* desplegáveis */
   .dd{position:relative}
-  .dd-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:112px;height:34px;
-    padding:0 11px;border:.8px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;
-    font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--ink);transition:.15s}
-  .dd-btn:hover{border-color:var(--accent)}
-  .dd-btn .chev{color:var(--faint);font-size:10px;transition:.15s}
-  .dd.open .dd-btn{border-color:var(--accent-ink)}
+  .dd-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:150px;height:38px;
+    padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);cursor:pointer;
+    font-size:13.5px;font-weight:500;color:var(--ink);transition:.15s}
+  .dd-btn:hover{border-color:var(--faint)}
+  .dd-btn .chev{color:var(--faint);font-size:11px;transition:.15s}
+  .dd.open .dd-btn{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 18%,transparent)}
   .dd.open .dd-btn .chev{transform:rotate(180deg)}
-  .dd-menu{position:absolute;top:calc(100% + 5px);left:0;min-width:100%;background:var(--card);
-    border:.8px solid var(--line);border-radius:10px;box-shadow:0 8px 22px rgba(30,40,55,.10);
-    padding:5px;z-index:30;max-height:250px;overflow:auto}
-  .dd-menu.hidden{display:none}
-  .dd.dis{opacity:.5;pointer-events:none}
-  .dd-opt{padding:8px 10px;border-radius:8px;font-family:var(--f-num);font-size:12.5px;font-weight:500;
-    cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;
-    white-space:nowrap;color:var(--ink)}
+  .dd-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px -14px rgba(15,20,30,.30);
+    padding:5px;z-index:30;max-height:270px;overflow:auto}
+  .dd.dis{opacity:.55;pointer-events:none}
+  .dd.dis .dd-btn{background:var(--raised)}
+  .dd-opt{padding:8px 10px;border-radius:8px;font-size:13.5px;font-weight:400;
+    cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;white-space:nowrap;color:var(--ink)}
   .dd-opt:hover{background:var(--chip)}
-  .dd-opt.sel{background:var(--accent-grad,var(--accent));color:var(--accent-ink)}
-  .dd-opt.sel::after{content:"✓";font-weight:700}
-  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .metric{background:var(--card);border:.8px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:none;text-align:right}
-  .metric .k{font-size:12px;color:var(--muted);font-weight:600}
-  .metric .v{font-family:var(--f-num);font-size:21px;font-weight:600;margin-top:4px;letter-spacing:-.3px}
-  .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
-  .tab{padding:7px 13px;border-radius:8px;background:var(--chip);color:var(--muted);cursor:pointer;
-    font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
-  .tab.active{background:var(--accent-grad,var(--accent));color:var(--accent-ink)}
-  .tblwrap{overflow:auto;max-height:440px;border:.8px solid var(--line);border-radius:10px}
-  table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
-  th,td{padding:7px 10px;border-bottom:.8px solid var(--line);text-align:left}
-  th{position:sticky;top:0;background:var(--thbg);z-index:1;font-size:11px;text-transform:uppercase;
-    letter-spacing:.4px;color:var(--muted);font-weight:700}
-  tr.ok td{background:var(--ok-bg)}
+  .dd-opt.sel{background:var(--chip);font-weight:600}
+  .dd-opt.sel::after{content:"✓";color:var(--muted)}
+  #btn-sys{width:38px;height:38px;padding:0;border-radius:10px}
+
+  /* estado */
+  .progress{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--chip);
+    color:var(--muted);font-weight:500;font-size:13px;display:flex;align-items:center;gap:10px}
+  .progress .spin{width:14px;height:14px;border:2px solid var(--muted);border-top-color:transparent;
+    border-radius:50%;animation:sp .7s linear infinite;flex:0 0 auto}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .pending{margin:0;padding:0;font-size:13px;font-weight:500;color:var(--muted);display:block}
+  .pending.warn{background:none;border:0;color:var(--ink)}
+  .pending.warn::before{content:"";display:inline-block;vertical-align:1px;margin-right:8px;width:8px;height:8px;border-radius:50%;background:#e8a33d}
+  .pending b{font-weight:600}
+
+  /* ---------- resultado ---------- */
+  #results{margin-top:26px;scroll-margin-top:70px}
+  .card,.sec-title{scroll-margin-top:70px}
+  .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+  .sec-title h2{margin:0;font-family:var(--f-head);font-size:21px;font-weight:700;letter-spacing:-.3px}
+  #filesum{font-size:13px;color:var(--muted);font-weight:400}
+  #filesum svg{display:none}
+  .close-band{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center}
+  .saldo .k{font-size:13px;color:var(--muted);font-weight:500}
+  .saldo .v{font-family:var(--f-head);font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-1px;margin-top:4px;
+    white-space:nowrap}
+  .saldo .s{font-size:13px;color:var(--muted);margin-top:6px}
+  .meter{height:10px;border-radius:999px;background:var(--no-ink);overflow:hidden;display:flex}
+  .meter i{display:block;height:100%;background:var(--ok-ink);border-right:2px solid var(--card)}
+  .meter.empty{background:var(--chip)}
+  .legend{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;margin-top:12px}
+  .legend .k{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .legend .k .dot{margin:0}
+  .legend .v{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:2px}
+  .legend .tot .v{color:var(--ink)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle}
+  .dot.g{background:var(--ok-ink)} .dot.o{background:var(--no-ink)}
+  .metrics{display:none}
+  .getbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .getbar .sp{flex:1 1 auto}
+  #detected{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .badge{background:var(--chip);color:var(--ink);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:500;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  #bigwarn{font-size:12.5px}
+  .pending.warn#bigwarn{color:#a6531f}
+
+  .seg{display:inline-flex;gap:2px;background:var(--chip);border-radius:11px;padding:3px;margin-bottom:12px;flex-wrap:wrap}
+  .tab{padding:7px 13px;border-radius:8px;color:var(--muted);cursor:pointer;
+    font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;border:0;background:transparent}
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
+  [data-theme="escuro"] .tab.active{background:#33363d}
+  .tab svg{opacity:.7}
+  .tab .cnt{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--bg);border-radius:999px;padding:1px 7px}
+  .tab.active .cnt{background:var(--chip)}
+  .tblwrap{overflow:auto;max-height:460px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;white-space:nowrap}
+  th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+  tbody tr:last-child td{border-bottom:0}
+  th{position:sticky;top:0;background:var(--thbg);z-index:1;font-size:12px;
+    color:var(--muted);font-weight:600;letter-spacing:0}
+  tr.ok td{background:var(--card)}
+  tr.ok td:first-child{box-shadow:inset 3px 0 0 var(--ok-ink)}
   tr.no td{background:var(--no-bg)}
-  .mono{font-family:var(--f-num);font-weight:600}
+  tr.no td:first-child{box-shadow:inset 3px 0 0 var(--no-ink)}
   td.tnum{text-align:right}
-  .pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--ink)}
-  .pill::before{content:"";width:8px;height:8px;border-radius:50%;display:inline-block}
-  .pill.ok::before{background:var(--pos)}
-  .pill.no::before{background:var(--neg)}
-  .ref{font-weight:600}
-  .grp{padding:10px 13px;border:.8px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--dropbg)}
-  .grp .h{font-family:var(--f-head);font-weight:600;color:var(--ink)}
-  .muted{color:var(--muted)}
-  .num{text-align:right;font-variant-numeric:tabular-nums}
-  .hidden{display:none}
-  .note{font-size:12px;color:var(--muted);margin-top:10px}
-  .rowcnt{font-size:11.5px;color:var(--muted);margin-top:7px;font-weight:600}
-  .badge{background:var(--chip);color:var(--muted);border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:700}
-  .overlay{position:fixed;inset:0;background:rgba(30,40,55,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
-  .overlay.hidden{display:none}
-  .modal{background:var(--card);border:.8px solid var(--line);border-radius:16px;max-width:620px;width:100%;
-    max-height:85vh;overflow:auto;box-shadow:0 14px 40px rgba(30,40,55,.18)}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink)}
+  .pill::before{content:"";width:7px;height:7px;border-radius:50%;display:inline-block}
+  .pill.ok::before{background:var(--ok-ink)}
+  .pill.no::before{background:var(--no-ink)}
+  .ref{font-weight:500}
+  #view-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+  #view-groups.hidden{display:none}
+  .grp{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  .grp .h{font-weight:600;color:var(--ink);font-size:13.5px}
+  .grp .muted{font-size:12.5px;margin-top:2px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .rowcnt{font-size:12px;color:var(--muted);margin-top:8px}
+  .sheetbar{display:flex;gap:4px;overflow-x:auto;margin-top:10px;padding:4px;background:var(--chip);
+    border-radius:11px;scrollbar-width:thin}
+  .stab{display:flex;align-items:center;gap:7px;padding:6px 11px;font-size:12.5px;font-weight:500;
+    border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;flex:0 0 auto}
+  .stab:hover{color:var(--ink)}
+  .stab.active{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  [data-theme="escuro"] .stab.active{background:#33363d}
+  .stab .x{opacity:.5;font-weight:600;padding:0 2px}
+  .stab .x:hover{opacity:1}
+  .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* ---------- janelas ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(12,13,16,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:640px;width:100%;
+    max-height:86vh;overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.4)}
   .modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
-    border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
-  .modal-head h2{margin:0;font-family:var(--f-head);font-size:17px;font-weight:600}
-  .modal-body{padding:18px 20px}
-  .close{border:none;background:var(--chip);border-radius:8px;width:32px;height:32px;font-size:17px;cursor:pointer;color:var(--muted)}
-  .close:hover{background:var(--hoverchip)}
-  .step{display:flex;gap:12px;margin-bottom:13px}
-  .step .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;
-    display:flex;align-items:center;justify-content:center;font-size:12px;font-family:var(--f-num)}
-  .step .t{font-size:13px}
-  .callout{border-radius:10px;padding:12px 14px;margin:10px 0;font-size:12.5px;border:.8px solid}
+    border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+  .modal-head h2{margin:0;font-family:var(--f-head);font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .modal-body{padding:18px 20px 20px}
+  .close{border:none;background:var(--chip);border-radius:50%;width:30px;height:30px;font-size:17px;line-height:1;cursor:pointer;color:var(--muted)}
+  .close:hover{background:var(--hoverchip);color:var(--ink)}
+  .callout{border-radius:10px;padding:12px 14px;margin:10px 0;font-size:13px;border:1px solid}
   .callout.a{background:var(--calloutA-bg);border-color:var(--calloutA-bd)}
   .callout.b{background:var(--calloutB-bg);border-color:var(--calloutB-bd)}
-  .callout code{background:#1e2837;color:#eef0f3;padding:2px 7px;border-radius:6px;font-family:var(--f-num);font-size:12px;font-weight:600}
-  .callout .plus{color:var(--pos);font-weight:800}
-  .manual{font-size:12.8px;line-height:1.6}
-  .manual .mh{font-weight:800;font-size:13.5px;margin:20px 0 9px;padding-bottom:6px;
-    border-bottom:1px solid var(--line);letter-spacing:.2px}
+  .callout code{background:#1d1e22;color:#f0f0f3;padding:2px 7px;border-radius:6px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;font-weight:500}
+  .callout .plus{color:var(--pos);font-weight:700}
+  .callout .minus{color:var(--neg);font-weight:700}
+  .manual{font-size:13.5px;line-height:1.6}
+  .manual .mh{font-weight:600;font-size:15px;margin:22px 0 8px;letter-spacing:-.1px}
   .manual .mh:first-child{margin-top:0}
   .manual p{margin:7px 0}
   .manual ul,.manual ol{margin:7px 0;padding-left:20px}
   .manual li{margin:5px 0}
-  .manual code{background:#1e2837;color:#eef0f3;padding:2px 6px;border-radius:5px;
-    font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11.5px;font-weight:600}
-  .manual .callout{font-size:12.5px}
-  .callout .minus{color:var(--neg);font-weight:800}
-  .ic{vertical-align:-2px;opacity:.85}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle}
-  .dot.g{background:var(--pos)} .dot.o{background:var(--neg)}
-  .progress{margin-top:12px;padding:9px 13px;border-radius:10px;background:var(--chip);
-    color:var(--muted);font-weight:600;font-size:12.5px;display:flex;align-items:center;gap:10px}
-  .progress .spin{width:13px;height:13px;border:2px solid var(--accent-ink);border-top-color:transparent;
-    border-radius:50%;animation:sp .7s linear infinite}
-  @keyframes sp{to{transform:rotate(360deg)}}
-  .pending{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:600;
-    background:var(--chip);color:var(--ink);display:flex;align-items:center;gap:9px}
-  .pending.hidden{display:none}
-  .ffld{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted)}
-  .ffld.hidden{display:none}
-  .inp{height:34px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);
-    color:var(--ink);font-size:12.5px;font-family:inherit;font-weight:500;width:100%}
-  .inp:focus{outline:none;border-color:var(--brand)}
-  .mh2{font-weight:800;font-size:12.5px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  .syrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);
-    border-radius:9px;margin-bottom:6px;font-size:12.5px}
-  .syrow{justify-content:space-between}
-  .syrow .del{margin-left:auto;height:30px;padding:0 11px;font-size:12px;flex:0 0 auto}
+  .manual code{background:var(--chip);color:var(--ink);padding:2px 6px;border-radius:5px;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;font-weight:500}
+  .ffld{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:500;color:var(--muted)}
+  .inp{height:38px;padding:0 11px;border:1px solid var(--line2);border-radius:10px;background:var(--card);
+    color:var(--ink);font-size:13.5px;font-family:inherit;width:100%}
+  .inp:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 18%,transparent)}
+  .mh2{font-weight:600;font-size:13px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .syrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line);
+    border-radius:10px;margin-bottom:6px;font-size:13px}
+  .syrow .del{margin-left:auto;height:32px;padding:0 11px;font-size:12.5px;flex:0 0 auto}
   .syrow .del.danger{background:#c0392b;color:#fff;border-color:#c0392b}
-  .tagfix{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
-    color:var(--muted);background:var(--chip);padding:3px 8px;border-radius:6px;flex:0 0 auto}
-  .pending.warn{background:#fff4e5;color:#a6531f;border:1px solid #f3d7b0}
-  .run-pulse{animation:runp 1.4s ease-in-out infinite}
-  @keyframes runp{0%,100%{box-shadow:0 0 0 0 rgba(31,111,224,.35)}50%{box-shadow:0 0 0 6px rgba(31,111,224,0)}}
-  .progress.hidden{display:none}
-  .sheetbar{display:flex;gap:3px;overflow-x:auto;margin-top:10px;padding:6px 7px 4px;background:var(--thbg);
-    border:.8px solid var(--line);border-radius:10px;scrollbar-width:thin}
-  .stab{display:flex;align-items:center;gap:7px;padding:6px 12px;font-size:12px;font-weight:600;
-    border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;
-    border:.8px solid var(--line);flex:0 0 auto}
-  .stab:hover{background:var(--chip)}
-  .stab.active{background:var(--accent-grad,var(--accent));color:var(--accent-ink);border-color:var(--accent)}
-  .stab .x{opacity:.6;font-weight:800;padding:0 2px}
-  .stab .x:hover{opacity:1}
-  .sty-sw{width:26px;height:26px;border-radius:8px;cursor:pointer;border:.8px solid rgba(30,40,55,.12);transition:.12s}
-  .sty-sw:hover{transform:scale(1.12)}
+  .tagfix{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted);background:var(--chip);padding:3px 8px;border-radius:6px;flex:0 0 auto}
+  .sty-sw{width:26px;height:26px;border-radius:8px;cursor:pointer;border:1px solid rgba(0,0,0,.08);transition:.12s}
+  .sty-sw:hover{transform:scale(1.1)}
   .sty-sw.sel{outline:2px solid var(--ink);outline-offset:2px}
   .sty-slrow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-  .sty-slrow label{flex:0 0 118px;font-size:12px;font-weight:600;color:var(--muted)}
-  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:5px;border-radius:5px;
-    background:#c9cdd3;outline:none;cursor:pointer}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
-    background:#f2f3f5;border:.8px solid rgba(30,40,55,.3)}
-  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;
-    background:#f2f3f5;border:.8px solid rgba(30,40,55,.3)}
-  .sty-aa{width:34px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:13px;border:.8px solid var(--line)}
-  @media(max-width:640px){
-    .wrap{padding:12px 12px 26px}
-    .topbar{padding:9px 12px}
-    .metrics{grid-template-columns:repeat(2,1fr)}
-    .hero h1{font-size:17px}
-    .row{gap:8px}
-    .dd-btn{min-width:104px}
-    .card{padding:15px}
-    th,td{padding:6px 8px}
-  }
+  .sty-slrow label{flex:0 0 130px;font-size:12.5px;font-weight:500;color:var(--muted)}
+  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:5px;border-radius:5px;background:#d6d6dc;outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.2);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.2)}
+  .sty-aa{width:34px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:1px solid var(--line)}
 
+  /* ---------- Faturas (QR) → Excel ---------- */
+  .qr-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 10px}
+  .qr-acts .sp{flex:1 1 auto}
+  .qr-sum{font-size:14px;color:var(--ink);flex:1 1 100%;margin-bottom:4px}
+  .qr-acts .sp{display:none}
+  .qr-hint{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.5;max-width:90ch}
+  .qr-msg{margin:12px 0 0}
+  .qr-msg.err{border-color:color-mix(in srgb,var(--neg) 40%,transparent);background:color-mix(in srgb,var(--neg) 8%,var(--card))}
+  .qr-msg.ok{border-color:color-mix(in srgb,var(--pos) 40%,transparent);background:color-mix(in srgb,var(--pos) 8%,var(--card))}
+  #qr-tbl td[contenteditable]{cursor:text}
+  #qr-tbl td[contenteditable]:focus{outline:2px solid var(--focus);outline-offset:-2px;background:var(--card)}
+  #qr-tbl td.n{position:sticky;left:0;z-index:2;background:var(--thbg);color:var(--muted);text-align:right;font-size:12px;cursor:pointer;user-select:none}
+  #qr-tbl th:first-child{position:sticky;left:0;z-index:3}
+  #qr-tbl td.n:hover{color:var(--ink)}
+  #qr-tbl tr.dup td{background:var(--no-bg)}
+  #qr-tbl tr.dup td.n{box-shadow:inset 3px 0 0 var(--no-ink)}
+  #qr-tbl tr.off td:not(.n){opacity:.38;text-decoration:line-through}
+  #qr-tbl td.money{text-align:right}
+  .qr-un{margin-top:18px}
+  .qr-un h3{font-size:14px;font-weight:600;margin:0 0 8px;color:var(--ink)}
+  .qr-un table{white-space:normal}
+
+  /* uma ferramenta de cada vez */
+  body[data-tool="qr"] .only-rec, body[data-tool="qr"] #results{display:none !important}
+  body:not([data-tool="qr"]) .only-qr{display:none !important}
+  body[data-tool="mrg"] .only-recon{display:none !important}
+
+  /* ---------- tablet ---------- */
+  @media(max-width:900px){
+    .hero{flex-direction:column;align-items:flex-start}
+    .close-band{grid-template-columns:1fr;gap:18px}
+  }
   /* ---------- telemóvel ---------- */
-  @media(max-width:760px){
-    .wrap{padding:12px 10px 26px}
-    .topbar{padding:8px 10px;gap:6px}
-    .topbar-actions{gap:5px}
-    .logo-img{height:34px;width:auto;max-width:34vw}
-    .logo-txt{font-size:15px;letter-spacing:-.3px}
-    .logo-sub,.tag{font-size:9px;letter-spacing:2px}
-    .langs{padding:2px;gap:2px}
-    .lang{padding:4px 7px;font-size:11px}
-    .btn{height:34px;padding:0 11px;font-size:12px}
-    .btn-theme{width:34px;height:34px}
-    #btn-style,#btn-sys{width:34px;height:34px}
-    .hero{margin:0 0 12px}
-    .hero h1{font-size:17px}
-    .hero p{font-size:12.3px}
-    .card{padding:13px;border-radius:12px;margin-bottom:12px}
-    .drop{padding:16px 12px}
-    .drop .sub{font-size:11px}
-    .sec-head{font-size:14px}
-    /* controlos: dois por linha, sem esticar */
-    .fld{flex:1 1 calc(50% - 6px);min-width:0}
-    .dd{width:100%}
-    .dd-btn{width:100%;min-width:0;font-size:12px;padding:0 9px}
-    .dd-menu{font-size:12px}
-    .chk{flex:1 1 100%;justify-content:center}
-    /* botões em coluna, largura total */
-    #run,#download{flex:1 1 100%;justify-content:center}
-    #reset,#demo{flex:1 1 calc(50% - 4px);justify-content:center;padding:0 6px}
-    /* métricas compactas */
-    .metrics{grid-template-columns:repeat(2,1fr);gap:8px}
-    .metric{padding:9px 10px;border-radius:10px}
-    .metric .k{font-size:10.5px;line-height:1.25}
-    .metric .v{font-size:16px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .tabs{gap:5px}
-    .tab{padding:6px 10px;font-size:11.5px}
-    .tblwrap{max-height:320px}
-    th,td{padding:5px 7px;font-size:11.5px}
-    .modal{max-width:100%;border-radius:14px}
-    .modal-body{padding:14px 15px}
-    .modal-head{padding:13px 15px}
-    .modal-head h2{font-size:16px}
+  @media(max-width:700px){
+    .topbar{padding:8px 12px;gap:6px}
+    .logo-sub{display:none}
+    .logo-img{width:30px;height:30px;border-radius:8px}
+    .logo-txt{font-size:15px}
+    .topbar-actions{gap:2px}
+    .lang{padding:5px 7px;font-size:11.5px}
+    #btn-instr{width:34px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--muted)}
+    #btn-instr span.lbl{display:none}
+    .wrap{padding:22px 14px 40px}
+    .hero{margin-bottom:18px;gap:14px}
+    .hero h1{font-size:26px}
+    .hero p{font-size:14.5px}
+    .card{padding:18px 16px;border-radius:14px}
+    .step{grid-template-columns:1fr;gap:2px}
+    .step-n{display:none}
+    .step-h::before{content:attr(data-n) ".  ";color:var(--faint);font-weight:500}
+    .step-d,.step-b{grid-column:1}
+    .tools{grid-template-columns:1fr;gap:8px}
+    .tool{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;padding:12px 44px 12px 12px}
+    .tool .ti{margin:0}
+    .tool .tt{display:flex;flex-direction:column;min-width:0;flex:1}
+    .tool[aria-checked="true"]::after{top:50%;margin-top:-8px}
+    .row{gap:10px}
+    .fld{flex:1 1 100%}
+    .dd{flex:1;min-width:0}
+    .dd-btn{width:100%;min-width:0}
+    .actionbar{gap:8px}
+    .actionbar .sp{display:none}
+    #run{flex:1 1 100%;height:46px;font-size:15px}
+    #demo,#reset{flex:1 1 0;min-width:0;padding:0 6px;font-size:13.5px}
+    .pending{flex:1 1 100%;order:-1}
+    .saldo .v{font-size:34px}
+    .legend .v{font-size:17px}
+    .getbar .sp{display:none}
+    #download{flex:1 1 100%;height:46px}
+    .getbar .fld{flex:1 1 100%;justify-content:space-between}
+    .getbar .fld .dd-wrap{flex:1;max-width:62%}
+    .getbar .chk{flex:1 1 100%}
+    .tblwrap{max-height:360px}
+    th,td{padding:7px 9px;font-size:12.5px}
+    .seg{display:flex}
+    .tab{flex:1;justify-content:center;padding:7px 6px}
+    .tab svg{display:none}
+    .modal{max-width:100%;border-radius:16px}
+    .modal-body{padding:16px}
+    .modal-head{padding:14px 16px}
     .modal-body [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important}
-    .manual{font-size:12.3px}
-    .manual .mh{font-size:12.8px}
-    .stab{padding:6px 10px;font-size:11.5px}
-    .pending{font-size:11.5px;padding:9px 11px}
-    #detected{font-size:11.5px}
-    #filesum{font-size:12px}
+    .qr-acts .btn{flex:1 1 100%}
+    .qr-acts .sp{display:none}
+    .foot{flex-direction:column;gap:6px}
   }
-  @media(max-width:560px){
-    /* o botão Instruções passa a ser só ícone */
-    #btn-instr{font-size:0;padding:0 10px;width:36px;justify-content:center}
-    #btn-instr svg{width:16px;height:16px}
-    .lang{padding:4px 6px;font-size:10.5px}
-    .logo-img{height:30px}
-    .logo-txt{font-size:14px}
-    .metric .v{font-size:15px}
-    .hero p{font-size:12px}
+  @media(max-width:380px){
+    .logo-txt{display:none}
   }
+  .tool .tt{display:flex;flex-direction:column;gap:3px}
+  body:not([data-tool="mrg"]) .only-mrgt{display:none !important}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="brand" style="flex-direction:row;align-items:center;gap:11px"><img class="logo-img" alt="Monetia Accounts" src="data:image/png;base64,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" style="height:40px"><div><div class="logo-txt">Monetia</div><div class="logo-sub">Accounts</div></div></div>
+  <div class="brand"><img class="logo-img" alt="Monetia Accounts" src="data:image/png;base64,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" style="height:40px"><div><div class="logo-txt">Monetia</div><div class="logo-sub">Accounts</div></div></div>
   <div class="topbar-actions">
-    <div class="thwrap">
-      <button id="btn-theme" class="btn ghost" title="Tema" style="width:36px;padding:0;justify-content:center"></button>
-      <div id="theme-menu" class="thmenu hidden">
-        <div class="thopt" data-th="grafite"><span class="thdot" style="background:#b1b7be"></span><span data-i18n="thGraf">Grafite</span></div>
-        <div class="thopt" data-th="azul"><span class="thdot" style="background:#1f6fe0"></span><span data-i18n="thAzul">Azul</span></div>
-        <div class="thopt" data-th="escuro"><span class="thdot" style="background:#161a20;border:1px solid #4a525e"></span><span data-i18n="thEsc">Escuro</span></div>
-      </div>
-    </div>
-    <button id="btn-style" class="btn ghost" title="Aspeto" style="width:40px;padding:0;justify-content:center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></button>
-    <div class="langs" id="langs">
+    <div class="langs" id="langs" role="group" aria-label="Idioma">
       <button class="lang active" data-lang="pt">PT</button>
       <button class="lang" data-lang="en">EN</button>
       <button class="lang" data-lang="es">ES</button>
     </div>
-    <button id="btn-instr" class="btn ghost" data-i18n="btnInstr">📘 Instruções</button>
+    <div class="thwrap">
+      <button id="btn-theme" class="iconbtn" type="button" title="Tema" aria-label="Tema"></button>
+      <div id="theme-menu" class="thmenu hidden">
+        <div class="thopt" data-th="grafite"><span class="thdot" style="background:#d9d9de"></span><span data-i18n="thGraf">Grafite</span></div>
+        <div class="thopt" data-th="azul"><span class="thdot" style="background:#1f6fe0"></span><span data-i18n="thAzul">Azul</span></div>
+        <div class="thopt" data-th="escuro"><span class="thdot" style="background:#17191d"></span><span data-i18n="thEsc">Escuro</span></div>
+      </div>
+    </div>
+    <button id="btn-style" class="iconbtn" type="button" title="Aspeto" aria-label="Aspeto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></button>
+    <button id="btn-instr" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="lbl" data-i18n="uiHelp">Instruções</span></button>
   </div>
 </div>
 
 <div class="wrap">
-  <div class="hero">
-    <h1 data-i18n="heroTitle">Conciliador de Contas</h1>
-    <p data-i18n="heroText">Concilia qualquer conta — clientes, fornecedores, salários de trabalhadores, outras contas a receber e a pagar, impostos e dívidas ao Estado. Carrega <b>um ou vários Excel</b> e escolhe o que queres fazer: <b>conciliar</b>, encontrando as linhas que somam zero (fatura + pagamento, notas de crédito, um pagamento de várias faturas), ou apenas <b>juntar todas as folhas</b> num único ficheiro, com folha de índice e ordenação. Funciona com os valores numa coluna ou em duas (débito e crédito), e traz perfis prontos para sistemas de contabilidade — podes criar o teu. Tudo corre no teu navegador: nenhum ficheiro sai do teu computador.</p>
-  </div>
+  <header class="hero">
+    <div>
+      <h1 data-i18n="heroTitle">Conciliador de Contas</h1>
+      <p data-i18n="uiLead"></p>
+    </div>
+    <div class="privacy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="uiPrivacy"></span></div>
+  </header>
 
-  <div class="card">
-    <div class="sec-head" data-target="sec-upload">
-      <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-      <span data-i18n="secUpload">Carregar ficheiros</span>
-      <span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+  <!-- 1 · o que fazer -->
+  <section class="card step" aria-labelledby="s1h">
+    <div class="step-n">1</div>
+    <h2 class="step-h" id="s1h" data-n="1"><span data-i18n="uiS1"></span></h2>
+    <div class="step-b">
+      <select id="action" aria-hidden="true" tabindex="-1">
+        <option value="rec" data-i18n="actRec">Conciliar contas</option>
+        <option value="mrg" data-i18n="actMrg">Só juntar folhas</option>
+      </select>
+      <div class="tools" role="radiogroup" aria-labelledby="s1h">
+        <button type="button" class="tool" role="radio" aria-checked="true" data-tool="rec">
+          <span class="ti"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11"/><path d="M4 12h11"/><path d="M4 17h7"/><path d="M15 16.5l2.2 2.2L21 14.5"/></svg></span>
+          <span class="tt"><b data-i18n="uiToolRec"></b><span class="d" data-i18n="uiToolRecD"></span></span>
+        </button>
+        <button type="button" class="tool" role="radio" aria-checked="false" data-tool="mrg">
+          <span class="ti"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><path d="M11 7.5h3.5a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2H11"/><path d="M16.5 12H21"/></svg></span>
+          <span class="tt"><b data-i18n="uiToolMrg"></b><span class="d" data-i18n="uiToolMrgD"></span></span>
+        </button>
+        <button type="button" class="tool" role="radio" aria-checked="false" data-tool="qr">
+          <span class="ti"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20.5 14v3"/><path d="M14 20.5h3"/><path d="M20.5 20.5h.01"/></svg></span>
+          <span class="tt"><b data-i18n="uiToolQr"></b><span class="d" data-i18n="uiToolQrD"></span></span>
+        </button>
+      </div>
     </div>
-    <div class="sec-body" id="sec-upload">
-    <div id="drop" class="drop">
-      <div class="big" style="color:var(--muted)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
-      <div data-i18n="dropMain">Arrasta ou <b>carrega o teu ficheiro</b> (Excel ou CSV)</div>
-      <div class="sub" data-i18n="dropSub">Aceita .xlsx · .xlsm · .xlsb · .xls · .csv · .ods &nbsp;|&nbsp; escolhe a <b>Ação</b> e carrega em <b>Executar</b> — vê as <b>Instruções</b>.</div>
-      <input id="file" type="file" accept=".xlsx,.xlsm,.xlsb,.xls,.csv,.ods" multiple class="hidden">
+  </section>
+
+  <!-- 2 · ficheiros (conciliar / juntar) -->
+  <section class="card step only-rec" aria-labelledby="s2h">
+    <div class="step-n">2</div>
+    <h2 class="step-h" id="s2h" data-n="2"><span data-i18n="uiS2"></span></h2>
+    <p class="step-d" data-i18n="uiS2D"></p>
+    <div class="step-b">
+      <div id="drop" class="drop" role="button" tabindex="0">
+        <div class="big"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6"/><path d="M9.5 14.5 12 12l2.5 2.5"/></svg></div>
+        <div data-i18n="dropMain">Arrasta ou <b>carrega o teu ficheiro</b></div>
+        <div class="sub" data-i18n="dropSub"></div>
+        <input id="file" type="file" accept=".xlsx,.xlsm,.xlsb,.xls,.csv,.ods" multiple class="hidden">
+      </div>
+      <div id="progress" class="progress hidden"><span class="spin"></span><span id="progress-txt"></span></div>
     </div>
-    <div id="progress" class="progress hidden"><span class="spin"></span><span id="progress-txt"></span></div>
-    <div id="pending" class="pending hidden"></div>
-    </div>
-    <div class="row" style="margin-top:12px;justify-content:space-between;align-items:flex-end">
-      <div class="row">
-        <div class="fld">
-          <span class="fld-l"><span data-i18n="lblAction">Ação</span><span class="tip" data-tipkey="tipAction"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
-          <select id="action">
-            <option value="rec" data-i18n="actRec">Conciliar contas</option>
-            <option value="mrg" data-i18n="actMrg">Só juntar folhas</option>
-          </select>
+  </section>
+
+  <!-- 2 · faturas (QR) -->
+  <section class="card step only-qr" id="qr-card" aria-labelledby="sqh">
+    <div class="step-n">2</div>
+    <h2 class="step-h" id="sqh" data-n="2"><span data-i18n="uiS2Qr"></span></h2>
+    <p class="step-d" data-i18n="qrIntro"></p>
+    <div class="step-b">
+      <div id="qr-drop" class="drop" role="button" tabindex="0">
+        <div class="big"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20.5 14v3"/><path d="M14 20.5h3"/><path d="M20.5 20.5h.01"/></svg></div>
+        <div data-i18n="qrDropMain"></div>
+        <div class="sub" data-i18n="qrDropSub"></div>
+        <input id="qr-file" type="file" accept=".pdf,image/*" multiple class="hidden">
+      </div>
+      <div id="qr-progress" class="progress hidden"><span class="spin"></span><span id="qr-progress-txt"></span></div>
+      <div id="qr-msg" class="callout a qr-msg hidden"></div>
+      <div id="qr-res" class="hidden">
+        <div class="qr-acts">
+          <div id="qr-sum" class="qr-sum"></div>
+          <span class="sp"></span>
+          <button id="qr-xlsx" class="btn" type="button"></button>
+          <button id="qr-zip" class="btn ghost" type="button"></button>
+          <button id="qr-clear" class="btn quiet" type="button"></button>
         </div>
+        <p id="qr-hint" class="qr-hint"></p>
+        <div id="qr-wrap" class="tblwrap"></div>
+        <div id="qr-un" class="qr-un hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · opções e executar -->
+  <section class="card step only-rec" aria-labelledby="s3h">
+    <div class="step-n n3">3</div>
+    <h2 class="step-h" id="s3h" data-n="3"><span class="only-recon" data-i18n="uiS3"></span><span class="only-mrgt" data-i18n="uiS3m"></span></h2>
+    <p class="step-d only-recon" data-i18n="uiS3D"></p>
+    <p class="step-d only-mrgt" data-i18n="uiS3Dm"></p>
+    <div class="step-b">
+      <div class="row only-recon">
         <div class="fld">
           <span class="fld-l"><span data-i18n="lblPreset">Sistema</span><span class="tip" data-tipkey="tipPreset"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
-          <div style="display:flex;gap:6px;align-items:center">
+          <div class="dd-wrap">
             <select id="preset">
               <option value="" data-i18n="presetGen">Genérico</option>
               <option value="centralgest">CentralGest</option>
               <option value="bcpt">Business Central PT</option>
               <option value="primavera">Primavera</option>
             </select>
-            <button id="btn-sys" class="btn ghost" style="width:36px;padding:0;justify-content:center" title="Criar / gerir sistemas"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            <button id="btn-sys" class="btn ghost" type="button" title="Criar / gerir sistemas" aria-label="Criar / gerir sistemas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           </div>
         </div>
         <div class="fld">
           <span class="fld-l"><span data-i18n="lblMode">Valores</span><span class="tip" data-tipkey="tipMode"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+          <div class="dd-wrap">
           <select id="mode">
             <option value="auto" data-i18n="modeAuto">Automático</option>
             <option value="one" data-i18n="modeOne">1 coluna (DEB_CRED)</option>
             <option value="two" data-i18n="modeTwo">2 colunas (DEBITO/CREDITO)</option>
           </select>
-        </div>
-        <div class="fld"><span class="fld-l"><span data-i18n="lblTol">Tolerância</span><span class="tip" data-tipkey="tipTol"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
-          <select id="tol">
-            <option value="0" data-i18n="optExact">Exato (0,00 €)</option>
-            <option value="1" selected>± 0,01 €</option>
-            <option value="2">± 0,02 €</option>
-            <option value="5">± 0,05 €</option>
-            <option value="10">± 0,10 €</option>
-            <option value="20">± 0,20 €</option>
-            <option value="50">± 0,50 €</option>
-            <option value="100">± 1,00 €</option>
-            <option value="200">± 2,00 €</option>
-            <option value="300">± 3,00 €</option>
-            <option value="500">± 5,00 €</option>
-          </select>
-        </div>
-        <div class="fld"><span class="fld-l"><span data-i18n="lblMax">Linhas por grupo</span><span class="tip" data-tipkey="tipMax"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
-          <select id="maxg">
-            <option>2</option><option>3</option><option>4</option><option selected>5</option>
-            <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-            <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
-            <option>16</option><option>17</option><option>18</option><option>19</option><option>20</option>
-          </select>
-        </div>
-      </div>
-      <div class="row" style="gap:8px;margin-left:auto">
-        <button id="run" class="btn" data-i18n="btnRun"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg> Executar</button>
-        <button id="reset" class="btn ghost" data-i18n="btnReset">↻ Atualizar dados</button>
-        <button id="demo" class="btn ghost" data-i18n="btnDemo">▶ Ver exemplo</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="results" class="hidden">
-    <div class="card">
-      <div class="sec-head" data-target="sec-resumo">
-        <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span data-i18n="secResumo">Resumo</span>
-        <span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-      </div>
-      <div class="sec-body" id="sec-resumo">
-      <div id="filesum" class="muted" style="margin-bottom:10px;font-weight:600"></div>
-      <div id="detected" class="muted" style="margin-bottom:12px"></div>
-      <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:14px">
-        <div class="row" style="gap:12px;align-items:flex-end">
-          <div class="fld">
-            <span class="fld-l"><span data-i18n="lblSort">Ordenar folhas</span><span class="tip" data-tipkey="tipSort"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
-            <select id="sort">
-              <option value="orig" data-i18n="sortOrig">Ordem original</option>
-              <option value="asc" data-i18n="sortAsc">Crescente (A → Z)</option>
-              <option value="desc" data-i18n="sortDesc">Decrescente (Z → A)</option>
-            </select>
           </div>
-          <label class="chk">
-            <input type="checkbox" id="opt-index"><span data-i18n="lblIndex">Adicionar folha Índice</span><span class="tip" data-tipkey="tipIndex"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
-          </label>
         </div>
-        <div id="bigwarn" class="pending warn hidden" style="margin:0 0 0 auto;flex:0 1 auto"></div>
-        <button id="download" class="btn" data-i18n="btnDownload">⬇️ Descarregar Excel conciliado</button>
       </div>
-      <div class="metrics">
-        <div class="metric"><div class="k" data-i18n="mTotal">Linhas totais</div><div class="v" id="m-total">–</div></div>
-        <div class="metric"><div class="k" data-i18n="mOk">Conciliadas ✅</div><div class="v" id="m-ok" style="color:var(--ok-ink)">–</div></div>
-        <div class="metric"><div class="k" data-i18n="mNo">Soltas ❌</div><div class="v" id="m-no" style="color:var(--no-ink)">–</div></div>
-        <div class="metric"><div class="k" data-i18n="mSaldo">Saldo em aberto</div><div class="v" id="m-saldo">–</div></div>
-      </div>
+      <details class="adv only-recon">
+        <summary><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg><span data-i18n="uiAdv"></span><span class="hintv" id="adv-sum"></span></summary>
+        <div class="row">
+          <div class="fld"><span class="fld-l"><span data-i18n="lblTol">Tolerância</span><span class="tip" data-tipkey="tipTol"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+            <div class="dd-wrap">
+            <select id="tol">
+              <option value="0" data-i18n="optExact">Exato (0,00 €)</option>
+              <option value="1" selected>± 0,01 €</option>
+              <option value="2">± 0,02 €</option>
+              <option value="5">± 0,05 €</option>
+              <option value="10">± 0,10 €</option>
+              <option value="20">± 0,20 €</option>
+              <option value="50">± 0,50 €</option>
+              <option value="100">± 1,00 €</option>
+              <option value="200">± 2,00 €</option>
+              <option value="300">± 3,00 €</option>
+              <option value="500">± 5,00 €</option>
+            </select></div>
+          </div>
+          <div class="fld"><span class="fld-l"><span data-i18n="lblMax">Linhas por grupo</span><span class="tip" data-tipkey="tipMax"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+            <div class="dd-wrap">
+            <select id="maxg">
+              <option>2</option><option>3</option><option>4</option><option selected>5</option>
+              <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+              <option>11</option><option>12</option><option>13</option><option>14</option><option>15</option>
+              <option>16</option><option>17</option><option>18</option><option>19</option><option>20</option>
+            </select></div>
+          </div>
+        </div>
+      </details>
+      <div class="actionbar">
+        <button id="run" class="btn" type="button" data-i18n="btnRun">Executar</button>
+        <div id="pending" class="pending hidden"></div>
+        <span class="sp"></span>
+        <button id="demo" class="btn quiet" type="button" data-i18n="btnDemo">Ver exemplo</button>
+        <button id="reset" class="btn quiet" type="button" data-i18n="btnReset">Começar de novo</button>
       </div>
     </div>
+  </section>
 
-    <div class="card">
-      <div class="sec-head" data-target="sec-detalhe">
-        <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-        <span data-i18n="secDetalhe">Detalhe</span>
-        <span class="chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+  <!-- resultado -->
+  <div id="results" class="hidden">
+    <div class="sec-title"><h2 data-i18n="uiRes"></h2><div id="filesum"></div></div>
+    <section class="card">
+      <div class="close-band">
+        <div class="saldo">
+          <div class="k" data-i18n="mSaldo">Saldo em aberto</div>
+          <div class="v" id="m-saldo">–</div>
+          <div class="s" id="m-saldo-s"></div>
+        </div>
+        <div>
+          <div class="meter" id="m-meter"><i style="width:0%"></i></div>
+          <div class="legend">
+            <div><div class="k"><span class="dot g"></span><span data-i18n="uiOk"></span></div><div class="v" id="m-ok" style="color:var(--ok-ink)">–</div></div>
+            <div><div class="k"><span class="dot o"></span><span data-i18n="uiNo"></span></div><div class="v" id="m-no" style="color:var(--no-ink)">–</div></div>
+            <div class="tot"><div class="k" data-i18n="mTotal">Linhas totais</div><div class="v" id="m-total">–</div></div>
+          </div>
+        </div>
       </div>
-      <div class="sec-body" id="sec-detalhe">
-      <div class="tabs">
-        <div class="tab active" data-t="all" data-i18n="tabAll">📋 Tudo</div>
-        <div class="tab" data-t="loose" data-i18n="tabLoose">❌ Soltas (saldo)</div>
-        <div class="tab" data-t="groups" data-i18n="tabGroups">🔗 Grupos</div>
+      <div id="detected"></div>
+      <div class="getbar">
+        <button id="download" class="btn" type="button" data-i18n="btnDownload">Descarregar Excel conciliado</button>
+        <div id="bigwarn" class="pending warn hidden"></div>
+        <span class="sp"></span>
+        <div class="fld" style="flex-direction:row;align-items:center;gap:8px">
+          <span class="fld-l"><span data-i18n="lblSort">Ordenar folhas</span><span class="tip" data-tipkey="tipSort"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span></span>
+          <div class="dd-wrap">
+          <select id="sort">
+            <option value="orig" data-i18n="sortOrig">Ordem original</option>
+            <option value="asc" data-i18n="sortAsc">Crescente (A → Z)</option>
+            <option value="desc" data-i18n="sortDesc">Decrescente (Z → A)</option>
+          </select></div>
+        </div>
+        <label class="chk">
+          <input type="checkbox" id="opt-index"><span data-i18n="lblIndex">Folha Índice</span><span class="tip" data-tipkey="tipIndex"><svg class="info-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+        </label>
       </div>
-      <div id="view-all"><div class="tblwrap"><table id="tbl"></table></div><div id="cnt-tbl" class="rowcnt"></div></div>
-      <div id="view-loose" class="hidden"><div class="tblwrap"><table id="tbl-loose"></table></div><div id="cnt-tbl-loose" class="rowcnt"></div>
-        <div class="note" data-i18n="noteLoose">Estas são as linhas que não casam com nada e compõem o saldo atual da conta.</div></div>
-      <div id="view-groups" class="hidden"></div>
-      <div id="sheetbar" class="sheetbar hidden"></div>
-      </div>
+    </section>
+
+    <div class="sec-title" style="margin-top:26px"><h2 data-i18n="secDetalhe">Detalhe</h2></div>
+    <div class="seg" role="tablist">
+      <button type="button" class="tab active" data-t="all"><span data-i18n="uiTabAll"></span><span class="cnt" id="cnt-all"></span></button>
+      <button type="button" class="tab" data-t="loose"><span data-i18n="uiTabLoose"></span><span class="cnt" id="cnt-loose"></span></button>
+      <button type="button" class="tab" data-t="groups"><span data-i18n="uiTabGroups"></span><span class="cnt" id="cnt-groups"></span></button>
     </div>
-    <div class="note" data-i18n="noteBool">A coluna <b>CONCILIADO</b> e a <b>INFORMAÇÃO</b> saem no idioma que tens escolhido aqui na app (VERDADEIRO/FALSO e <i>Referência</i>).</div>
+    <div id="view-all"><div class="tblwrap"><table id="tbl"></table></div><div id="cnt-tbl" class="rowcnt"></div></div>
+    <div id="view-loose" class="hidden"><div class="tblwrap"><table id="tbl-loose"></table></div><div id="cnt-tbl-loose" class="rowcnt"></div>
+      <div class="note" data-i18n="noteLoose">Estas são as linhas que não casam com nada e compõem o saldo atual da conta.</div></div>
+    <div id="view-groups" class="hidden"></div>
+    <div id="sheetbar" class="sheetbar hidden"></div>
+    <div class="note" data-i18n="noteBool"></div>
   </div>
+
+  <footer class="foot"><span data-i18n="uiFoot"></span><span>Monetia Accounts</span></footer>
 </div>
 
 <script>
@@ -1846,7 +2043,10 @@ drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("hover
   if(e.dataTransfer.files.length) leerFicheros(e.dataTransfer.files);});
 file.addEventListener("change",e=>{ if(e.target.files.length) leerFicheros(e.target.files); e.target.value=""; });
 async function leerFicheros(lista){
-  const files=[...lista];
+  let files=[...lista];
+  // PDF e imagens (faturas) vão para a ferramenta Faturas (QR) → Excel
+  const qrF=files.filter(f=>/\.pdf$/i.test(f.name||"")||f.type==="application/pdf"||/^image\//.test(f.type||"")||/\.(png|jpe?g|jfif|webp|gif|bmp|avif|tiff?|heic|heif)$/i.test(f.name||""));
+  if(qrF.length && window.qrFromMainDrop){ window.qrFromMainDrop(qrF); files=files.filter(f=>qrF.indexOf(f)<0); if(!files.length) return; }
   const prog=document.getElementById("progress");
   const ptxt=document.getElementById("progress-txt");
   for(let i=0;i<files.length;i++){
@@ -2358,7 +2558,7 @@ window.addEventListener("load",()=>{
     sync();
     DDREG[sel.id]={dd,sync};
   }
-  ["action","preset","mode","tol","maxg","sort"].forEach(id=>{ const s=document.getElementById(id); if(s) enhance(s); });
+  ["preset","mode","tol","maxg","sort"].forEach(id=>{ const s=document.getElementById(id); if(s) enhance(s); });
   // Um perfil fixa o modo de valores -> o seletor "Valores" fica bloqueado
   window.__applyPreset=function(){
     const P=presetAtual(), mSel=document.getElementById("mode"), reg=DDREG["mode"];
@@ -2378,6 +2578,1068 @@ window.addEventListener("load",()=>{
   document.querySelectorAll("#langs .lang").forEach(b=>
     b.addEventListener("click",()=>applyLang(b.dataset.lang)));
 })();
+</script>
+<script>
+/* =====================================================================
+   Faturas (QR) → Excel
+   Trazido do Editor de PDF da Digit (DigiPDF, github.com/Digit-ID/Digit_Editor_PDF).
+   Lê o código QR fiscal das faturas portuguesas (Portaria n.º 195/2020) dentro do
+   navegador — nada é enviado — e junta tudo numa folha Excel, uma fatura por linha.
+   As bibliotecas de leitura (pdf.js, jsQR, JSZip) só são carregadas quando se usa
+   esta ferramenta.
+   ===================================================================== */
+(function(){
+"use strict";
+const QT = {
+ pt:{
+  qQr:"Faturas (QR) → Excel", tQr:"Faturas → Excel (código QR)",
+tQrS:"Lê o código QR de muitas faturas e junta tudo numa folha, uma fatura por linha.",
+qrT:"Faturas → Excel pelo código QR", qrWork:"A ler códigos QR…",
+qrSum:"<b>{n} fatura(s) lida(s)</b> em {f} ficheiro(s) · {d} duplicada(s) · {u} ficheiro(s) com aviso.",
+qrHint:"Podes escrever nas células para corrigir, e clicar no número de uma linha para a deixar de fora. As linhas a vermelho são faturas repetidas: ficam assinaladas na última coluna do Excel.",
+qrNoLib:"<b>Falta o leitor de códigos QR.</b> O ficheiro <span class=\"mono\">vendor/jsQR.js</span> não está no site. Sem ele não consigo ler códigos QR neste navegador, e não vou buscá-lo à internet.",
+qrNone:"<b>Não li nenhum código QR de fatura.</b> Vê os motivos em baixo.",
+qrUnT:"Ficheiros com aviso", qrColFile:"Ficheiro", qrColPage:"Página", qrColDup:"Duplicada", qrColWhy:"Motivo",
+qrDupOf:"Sim — igual à linha {n} ({f})",
+qrR0:"Sem código QR legível. A fatura pode ser anterior a 2022, estrangeira, ou a digitalização está pouco nítida.",
+qrR1:"Tem um código QR, mas não é o código fiscal de uma fatura portuguesa.",
+qrR2:"Não consegui abrir este ficheiro (pode estar danificado ou protegido por palavra-passe).",
+qrR3:"Formato de imagem que este navegador não sabe abrir. Converte para PDF, JPG ou PNG.",
+qrR4:"Páginas sem código QR: {p}. Se forem a continuação de uma fatura, está tudo bem.",
+qrSheet:"Faturas", qrSheetUn:"Avisos",
+qrColNew:"Novo nome do ficheiro", qrZip:"Ficheiros renomeados (ZIP)",
+qrHint2:"A última coluna propõe o novo nome de cada ficheiro: NIF do emitente - mês.ano - tipo - últimos 5 caracteres do n.º do documento - total. Acompanha o que corrigires nas células.",
+qrZipWork:"A preparar o ZIP…", qrZipOk:"ZIP com {n} ficheiro(s): {s} com aviso no nome (QR ilegível, várias faturas ou dados em falta) e os restantes já com o nome novo.",
+qrPfxBad:"QR ILEGÍVEL", qrPfxMulti:"VÁRIAS FATURAS", qrPfxInc:"DADOS INCOMPLETOS",
+qrSrc:"Tens documentos abertos na grelha. De onde queres ler as faturas?",
+qrSrcOpen:"Ler os {n} documento(s) abertos", qrSrcOpenS:"Usa as páginas que estão na grelha.",
+qrSrcPick:"Escolher outros ficheiros", qrSrcPickS:"PDF e imagens (JPG, PNG, WEBP…), quantos quiseres.",
+  qrCardT:"Faturas (QR) → Excel",
+  qrIntro:"Lê o <b>código QR</b> das faturas portuguesas (PDF ou fotografia) e junta tudo numa folha Excel, <b>uma fatura por linha</b>: NIF do emitente e do adquirente, data, número, ATCUD, bases e IVA por taxa e região, total e retenções. Também assinala as <b>faturas repetidas</b> e propõe um nome novo para cada ficheiro.",
+  qrDropMain:"Arrasta ou <b>escolhe as faturas</b> (PDF ou imagens)",
+  qrDropSub:"Quantas quiseres de uma vez · PDF · JPG · PNG · WEBP… &nbsp;|&nbsp; nada sai do teu navegador.",
+  qrXlsx:"Descarregar Excel", qrClear:"Limpar",
+  qrLibs:"A preparar o leitor de códigos QR…",
+  qrLibErr:"<b>Não consegui carregar o leitor de códigos QR.</b> Verifica a ligação à internet e tenta outra vez. (Só é preciso internet para trazer o leitor; as faturas nunca saem do teu navegador.)",
+  qrOff:"Clica para deixar esta fatura de fora (ou voltar a incluí-la).",
+  qrXlsxOk:"Excel descarregado: {f}", qrXlsxErr:"Não consegui criar o Excel.", qrZipErr:"Não consegui criar o ZIP.",
+  qrRouted:"Os PDF e imagens que arrastaste foram lidos aqui, em <b>Faturas (QR) → Excel</b>."
+ },
+ en:{
+  qQr:"Invoices (QR) → Excel", tQr:"Invoices → Excel (QR code)",
+tQrS:"Reads the QR code of many invoices and puts them in one sheet, one invoice per row.",
+qrT:"Invoices → Excel from the QR code", qrWork:"Reading QR codes…",
+qrSum:"<b>{n} invoice(s) read</b> from {f} file(s) · {d} duplicate(s) · {u} file(s) with a notice.",
+qrHint:"Type in the cells to fix anything, and click a row number to leave that row out. Rows in red are repeated invoices: they are flagged in the last column of the spreadsheet.",
+qrNoLib:"<b>The QR reader is missing.</b> The file <span class=\"mono\">vendor/jsQR.js</span> is not on the site. Without it I cannot read QR codes in this browser, and I will not fetch it from the internet.",
+qrNone:"<b>I read no invoice QR code.</b> See the reasons below.",
+qrUnT:"Files with a notice", qrColFile:"File", qrColPage:"Page", qrColDup:"Duplicate", qrColWhy:"Reason",
+qrDupOf:"Yes — same as row {n} ({f})",
+qrR0:"No readable QR code. The invoice may predate 2022, be foreign, or the scan is not sharp enough.",
+qrR1:"It has a QR code, but not the tax code of a Portuguese invoice.",
+qrR2:"I could not open this file (it may be damaged or password-protected).",
+qrR3:"An image format this browser cannot open. Convert it to PDF, JPG or PNG.",
+qrR4:"Pages with no QR code: {p}. If they are the continuation of an invoice, all is well.",
+qrSheet:"Invoices", qrSheetUn:"Notices",
+qrColNew:"New file name", qrZip:"Renamed files (ZIP)",
+qrHint2:"The last column proposes a new name for each file: issuer tax number - month.year - type - last 5 characters of the document number - total. It follows whatever you correct in the cells.",
+qrZipWork:"Preparing the ZIP…", qrZipOk:"ZIP with {n} file(s): {s} flagged in the name (QR unreadable, several invoices or missing data), the rest already with the new name.",
+qrPfxBad:"QR UNREADABLE", qrPfxMulti:"SEVERAL INVOICES", qrPfxInc:"INCOMPLETE DATA",
+qrSrc:"You have documents open in the grid. Where should the invoices be read from?",
+qrSrcOpen:"Read the {n} open document(s)", qrSrcOpenS:"Uses the pages that are in the grid.",
+qrSrcPick:"Pick other files", qrSrcPickS:"PDF and images (JPG, PNG, WEBP…), as many as you like.",
+  qrCardT:"Invoices (QR) → Excel",
+  qrIntro:"Reads the <b>QR code</b> of Portuguese invoices (PDF or photo) and puts them all in one Excel sheet, <b>one invoice per row</b>: issuer and buyer tax numbers, date, number, ATCUD, bases and VAT by rate and region, total and withholding. It also flags <b>repeated invoices</b> and proposes a new name for each file.",
+  qrDropMain:"Drag or <b>choose the invoices</b> (PDF or images)",
+  qrDropSub:"As many as you like at once · PDF · JPG · PNG · WEBP… &nbsp;|&nbsp; nothing leaves your browser.",
+  qrXlsx:"Download Excel", qrClear:"Clear",
+  qrLibs:"Getting the QR reader ready…",
+  qrLibErr:"<b>I could not load the QR code reader.</b> Check the internet connection and try again. (Internet is only needed to fetch the reader; the invoices never leave your browser.)",
+  qrOff:"Click to leave this invoice out (or bring it back).",
+  qrXlsxOk:"Excel downloaded: {f}", qrXlsxErr:"I could not create the Excel file.", qrZipErr:"I could not create the ZIP.",
+  qrRouted:"The PDFs and images you dropped were read here, in <b>Invoices (QR) → Excel</b>."
+ },
+ es:{
+  qQr:"Facturas (QR) → Excel", tQr:"Facturas → Excel (código QR)",
+tQrS:"Lee el código QR de muchas facturas y lo junta todo en una hoja, una factura por fila.",
+qrT:"Facturas → Excel por el código QR", qrWork:"Leyendo códigos QR…",
+qrSum:"<b>{n} factura(s) leída(s)</b> en {f} fichero(s) · {d} duplicada(s) · {u} fichero(s) con aviso.",
+qrHint:"Puedes escribir en las celdas para corregir, y hacer clic en el número de una fila para dejarla fuera. Las filas en rojo son facturas repetidas: quedan señaladas en la última columna del Excel.",
+qrNoLib:"<b>Falta el lector de códigos QR.</b> El fichero <span class=\"mono\">vendor/jsQR.js</span> no está en el sitio. Sin él no puedo leer códigos QR en este navegador, y no voy a ir a buscarlo a internet.",
+qrNone:"<b>No leí ningún código QR de factura.</b> Mira los motivos abajo.",
+qrUnT:"Ficheros con aviso", qrColFile:"Fichero", qrColPage:"Página", qrColDup:"Duplicada", qrColWhy:"Motivo",
+qrDupOf:"Sí — igual a la fila {n} ({f})",
+qrR0:"Sin código QR legible. La factura puede ser anterior a 2022, extranjera, o el escaneo está poco nítido.",
+qrR1:"Tiene un código QR, pero no es el código fiscal de una factura portuguesa.",
+qrR2:"No pude abrir este fichero (puede estar dañado o protegido con contraseña).",
+qrR3:"Formato de imagen que este navegador no sabe abrir. Conviértelo a PDF, JPG o PNG.",
+qrR4:"Páginas sin código QR: {p}. Si son la continuación de una factura, está todo bien.",
+qrSheet:"Facturas", qrSheetUn:"Avisos",
+qrColNew:"Nuevo nombre del fichero", qrZip:"Ficheros renombrados (ZIP)",
+qrHint2:"La última columna propone el nuevo nombre de cada fichero: NIF del emisor - mes.año - tipo - últimos 5 caracteres del n.º del documento - total. Sigue lo que corrijas en las celdas.",
+qrZipWork:"Preparando el ZIP…", qrZipOk:"ZIP con {n} fichero(s): {s} con aviso en el nombre (QR ilegible, varias facturas o datos que faltan) y el resto ya con el nombre nuevo.",
+qrPfxBad:"QR ILEGIBLE", qrPfxMulti:"VARIAS FACTURAS", qrPfxInc:"DATOS INCOMPLETOS",
+qrSrc:"Tienes documentos abiertos en la cuadrícula. ¿De dónde quieres leer las facturas?",
+qrSrcOpen:"Leer los {n} documento(s) abiertos", qrSrcOpenS:"Usa las páginas que están en la cuadrícula.",
+qrSrcPick:"Elegir otros ficheros", qrSrcPickS:"PDF e imágenes (JPG, PNG, WEBP…), los que quieras.",
+  qrCardT:"Facturas (QR) → Excel",
+  qrIntro:"Lee el <b>código QR</b> de las facturas portuguesas (PDF o fotografía) y lo junta todo en una hoja Excel, <b>una factura por fila</b>: NIF del emisor y del adquirente, fecha, número, ATCUD, bases e IVA por tipo y región, total y retenciones. También señala las <b>facturas repetidas</b> y propone un nombre nuevo para cada fichero.",
+  qrDropMain:"Arrastra o <b>elige las facturas</b> (PDF o imágenes)",
+  qrDropSub:"Las que quieras de una vez · PDF · JPG · PNG · WEBP… &nbsp;|&nbsp; nada sale de tu navegador.",
+  qrXlsx:"Descargar Excel", qrClear:"Limpiar",
+  qrLibs:"Preparando el lector de códigos QR…",
+  qrLibErr:"<b>No pude cargar el lector de códigos QR.</b> Revisa la conexión a internet y vuelve a intentarlo. (Internet solo hace falta para traer el lector; las facturas nunca salen de tu navegador.)",
+  qrOff:"Haz clic para dejar esta factura fuera (o volver a incluirla).",
+  qrXlsxOk:"Excel descargado: {f}", qrXlsxErr:"No pude crear el Excel.", qrZipErr:"No pude crear el ZIP.",
+  qrRouted:"Los PDF e imágenes que arrastraste se leyeron aquí, en <b>Facturas (QR) → Excel</b>."
+ }
+};
+/* os textos fixos do cartão passam pelo applyLang da app */
+for(const lg of ["pt","en","es"]){
+  if(!I18N[lg]) continue;
+  for(const k of ["qrCardT","qrIntro","qrDropMain","qrDropSub"]) I18N[lg][k] = QT[lg][k];
+}
+/* secção nova nas Instruções */
+const MAN = {
+ pt:`<div class="mh">10 · Faturas (QR) → Excel</div>
+<p>No cartão <b>Faturas (QR) → Excel</b> podes ler de uma vez muitas faturas portuguesas, em <b>PDF</b> ou em <b>imagem</b> (fotografia ou digitalização), e receber um Excel com <b>uma fatura por linha</b>.</p>
+<ul>
+<li>A app lê o <b>código QR fiscal</b> que as faturas trazem desde 2022 (NIF do emitente e do adquirente, data, número, ATCUD, bases e IVA de cada taxa e região, total e retenções). Não é OCR: o QR é lido tal como está, por isso funciona com digitalizações.</li>
+<li>Antes de descarregar vês a tabela: podes <b>corrigir qualquer célula</b> e clicar no número de uma linha para a <b>deixar de fora</b>. As faturas <b>repetidas</b> ficam a vermelho.</li>
+<li><b>Descarregar Excel</b> dá uma folha agrupada por espaço fiscal (Continente, Madeira e Açores), uma folha de Legenda e, se houver, uma folha de Avisos com os ficheiros que não se leram.</li>
+<li><b>Ficheiros renomeados (ZIP)</b> devolve as tuas faturas com um nome novo: NIF do emitente - mês.ano - tipo - últimos 5 caracteres do número - total.</li>
+<li>Para ler as faturas a app traz, só nesse momento, três bibliotecas públicas (pdf.js, jsQR e JSZip). As faturas continuam a ser abertas <b>só no teu navegador</b>: nada é enviado.</li>
+</ul>`,
+ en:`<div class="mh">10 · Invoices (QR) → Excel</div>
+<p>In the <b>Invoices (QR) → Excel</b> card you can read many Portuguese invoices at once, as <b>PDF</b> or <b>image</b> (photo or scan), and get an Excel file with <b>one invoice per row</b>.</p>
+<ul>
+<li>The app reads the <b>tax QR code</b> printed on invoices since 2022 (issuer and buyer tax numbers, date, number, ATCUD, bases and VAT for each rate and region, total and withholding). It is not OCR: the QR is read as it is, so it works with scans.</li>
+<li>Before downloading you see the table: you can <b>fix any cell</b> and click a row number to <b>leave it out</b>. <b>Repeated</b> invoices are shown in red.</li>
+<li><b>Download Excel</b> gives a sheet grouped by tax region (Mainland, Madeira and Azores), a Key sheet and, if there are any, a Notices sheet with the files that could not be read.</li>
+<li><b>Renamed files (ZIP)</b> gives your invoices back with a new name: issuer tax number - month.year - type - last 5 characters of the number - total.</li>
+<li>To read the invoices the app fetches, only at that moment, three public libraries (pdf.js, jsQR and JSZip). The invoices are still opened <b>only in your browser</b>: nothing is sent.</li>
+</ul>`,
+ es:`<div class="mh">10 · Facturas (QR) → Excel</div>
+<p>En la tarjeta <b>Facturas (QR) → Excel</b> puedes leer de una vez muchas facturas portuguesas, en <b>PDF</b> o en <b>imagen</b> (fotografía o escaneo), y recibir un Excel con <b>una factura por fila</b>.</p>
+<ul>
+<li>La app lee el <b>código QR fiscal</b> que llevan las facturas desde 2022 (NIF del emisor y del adquirente, fecha, número, ATCUD, bases e IVA de cada tipo y región, total y retenciones). No es OCR: el QR se lee tal cual, por eso funciona con escaneos.</li>
+<li>Antes de descargar ves la tabla: puedes <b>corregir cualquier celda</b> y hacer clic en el número de una fila para <b>dejarla fuera</b>. Las facturas <b>repetidas</b> salen en rojo.</li>
+<li><b>Descargar Excel</b> da una hoja agrupada por espacio fiscal (Continente, Madeira y Azores), una hoja de Leyenda y, si los hay, una hoja de Avisos con los ficheros que no se pudieron leer.</li>
+<li><b>Ficheros renombrados (ZIP)</b> te devuelve las facturas con un nombre nuevo: NIF del emisor - mes.año - tipo - últimos 5 caracteres del número - total.</li>
+<li>Para leer las facturas la app trae, solo en ese momento, tres bibliotecas públicas (pdf.js, jsQR y JSZip). Las facturas se siguen abriendo <b>solo en tu navegador</b>: no se envía nada.</li>
+</ul>`
+};
+for(const lg of ["pt","en","es"]){
+  const m = I18N[lg] && I18N[lg].manual;
+  if(typeof m === "string"){ const i = m.lastIndexOf("</div>"); if(i>0) I18N[lg].manual = m.slice(0,i) + MAN[lg] + m.slice(i); }
+}
+
+function t(k,vars){
+  let s = (QT[LANG] && QT[LANG][k]) || QT.pt[k] || k;
+  if(vars) for(const v in vars) s = s.split("{"+v+"}").join(vars[v]);
+  return s;
+}
+function tp(k,vars){ return String(t(k,vars)).replace(/<[^>]*>/g,""); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const $ = id=>document.getElementById(id);
+const yield_ = ()=>new Promise(r=>setTimeout(r,0));
+const paint = ()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,16)));
+function dl(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function progOn(txt){ $("qr-progress").classList.remove("hidden"); $("qr-progress-txt").textContent = txt; }
+function progSet(i, n, txt){ $("qr-progress-txt").textContent = txt + (n>1 ? "  ("+Math.min(i+1,n)+"/"+n+")" : ""); }
+function progOff(){ $("qr-progress").classList.add("hidden"); }
+function msg(html, kind){
+  const m = $("qr-msg");
+  if(!html){ m.classList.add("hidden"); m.innerHTML = ""; return; }
+  m.className = "callout a qr-msg" + (kind ? " "+kind : "");
+  m.innerHTML = html;
+}
+
+/* ---- bibliotecas: só quando se usa a ferramenta; cada uma tem um segundo endereço ---- */
+const LIBS = {
+  pdf:  { ok:()=>!!window.pdfjsLib, urls:[
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+          "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"] },
+  jsqr: { ok:()=>!!window.jsQR, urls:[
+          "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js",
+          "https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"] },
+  zip:  { ok:()=>!!window.JSZip, urls:[
+          "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+          "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"] }
+};
+function addScript(src){
+  return new Promise((res,rej)=>{
+    const s = document.createElement("script");
+    s.src = src; s.async = true; s.crossOrigin = "anonymous";
+    s.onload = ()=>res(src); s.onerror = ()=>{ s.remove(); rej(new Error(src)); };
+    document.head.appendChild(s);
+  });
+}
+const LOADING = {};
+async function need(key){
+  const L = LIBS[key];
+  if(L.ok()) return true;
+  if(!LOADING[key]) LOADING[key] = (async ()=>{
+    for(const u of L.urls){
+      try{
+        await addScript(u);
+        if(L.ok()){
+          if(key==="pdf") window.pdfjsLib.GlobalWorkerOptions.workerSrc = u.replace(/pdf\.min\.js$/, "pdf.worker.min.js");
+          return true;
+        }
+      }catch(e){}
+    }
+    return false;
+  })();
+  const ok = await LOADING[key];
+  if(!ok) delete LOADING[key];
+  return ok;
+}
+
+const QRCODES = (function(){
+  const a = ["A","B","C","D","E","F","G","H"];
+  for(const g of ["I","J","K"]) for(let i=1;i<=8;i++) a.push(g+i);
+  return a.concat(["L","M","N","O","P","Q","R","S"]);
+})();
+const QRSET = new Set(QRCODES);
+const QRMONEY = new Set(QRCODES.filter(c=>/^[IJK][2-8]$/.test(c)).concat(["L","M","N","O","P"]));
+const QRL = {
+ pt:{ A:"NIF do emitente", B:"NIF do adquirente", C:"País do adquirente", D:"Tipo de documento",
+      E:"Estado do documento", F:"Data do documento", G:"Identificação do documento", H:"ATCUD",
+      r:["Espaço fiscal","Base isenta de IVA","Base à taxa reduzida","IVA à taxa reduzida",
+         "Base à taxa intermédia","IVA à taxa intermédia","Base à taxa normal","IVA à taxa normal"],
+      L:"Não sujeito a IVA", M:"Imposto do Selo", N:"Total de impostos", O:"Total do documento",
+      P:"Retenções na fonte", Q:"Hash (4 caracteres)", R:"N.º do certificado", S:"Outras informações" },
+ en:{ A:"Issuer tax number", B:"Buyer tax number", C:"Buyer country", D:"Document type",
+      E:"Document status", F:"Document date", G:"Document identification", H:"ATCUD",
+      r:["Tax region","VAT-exempt base","Base at reduced rate","VAT at reduced rate",
+         "Base at intermediate rate","VAT at intermediate rate","Base at standard rate","VAT at standard rate"],
+      L:"Not subject to VAT", M:"Stamp duty", N:"Total taxes", O:"Document total",
+      P:"Withholding tax", Q:"Hash (4 characters)", R:"Certificate no.", S:"Other information" },
+ es:{ A:"NIF del emisor", B:"NIF del adquirente", C:"País del adquirente", D:"Tipo de documento",
+      E:"Estado del documento", F:"Fecha del documento", G:"Identificación del documento", H:"ATCUD",
+      r:["Espacio fiscal","Base exenta de IVA","Base a tasa reducida","IVA a tasa reducida",
+         "Base a tasa intermedia","IVA a tasa intermedia","Base a tasa normal","IVA a tasa normal"],
+      L:"No sujeto a IVA", M:"Impuesto de sello", N:"Total de impuestos", O:"Total del documento",
+      P:"Retenciones", Q:"Hash (4 caracteres)", R:"N.º de certificado", S:"Otras informaciones" }
+};
+function qrLabel(c){
+  const L = QRL[LANG] || QRL.pt;
+  const m = c.match(/^[IJK]([1-8])$/);
+  return (m ? L.r[+m[1]-1] : L[c]) + " (" + c + ")";
+}
+function qrIsPdf(f){ return /\.pdf$/i.test(f.name||"") || f.type==="application/pdf"; }
+function qrIsImg(f){ return /^image\//.test(f.type||"") || /\.(png|jpe?g|jfif|webp|gif|bmp|avif|tiff?|heic|heif)$/i.test(f.name||""); }
+
+/* devolve os campos, ou null se o texto não for o QR fiscal de uma fatura */
+function parseAtQr(txt){
+  const s = String(txt==null?"":txt).trim();
+  if(!/^A:[^*]*\*B:/.test(s)) return null;
+  const o = {};
+  for(const part of s.split("*")){
+    const i = part.indexOf(":");
+    if(i < 1) continue;
+    const k = part.slice(0,i).trim(), v = part.slice(i+1).trim();
+    if(QRSET.has(k) && !(k in o)) o[k] = v;
+  }
+  if(!o.A || !(o.G || o.H)) return null;
+  return o;
+}
+
+let QRNATIVE = null, QRINIT = false;
+async function qrInit(){
+  if(QRINIT) return; QRINIT = true;
+  try{
+    if("BarcodeDetector" in window){
+      const fm = await window.BarcodeDetector.getSupportedFormats();
+      if(fm.indexOf("qr_code")>=0) QRNATIVE = new window.BarcodeDetector({formats:["qr_code"]});
+    }
+  }catch(e){ QRNATIVE = null; }
+}
+async function qrDetect(cv){
+  const out = [];
+  if(QRNATIVE){
+    try{ const r = await QRNATIVE.detect(cv); for(const c of r) if(c.rawValue) out.push(c.rawValue); }catch(e){}
+    if(out.length) return out;
+  }
+  if(window.jsQR){
+    const cx = cv.getContext("2d",{willReadFrequently:true});
+    const im = cx.getImageData(0,0,cv.width,cv.height);
+    const r = window.jsQR(im.data, im.width, im.height, {inversionAttempts:"dontInvert"});
+    if(r){
+      let d = r.data;
+      if(!d && r.binaryData && r.binaryData.length){
+        try{ d = new TextDecoder().decode(new Uint8Array(r.binaryData)); }catch(e){}
+      }
+      if(d) out.push(d);
+    }
+  }
+  return out;
+}
+/* procura na imagem inteira; se «fundo», também em nove recortes sobrepostos,
+   que é o que apanha um QR pequeno numa página grande ou numa fotografia */
+async function qrScan(cv, fundo){
+  const at = []; let other = false;
+  const add = list=>{ for(const x of list){ if(parseAtQr(x)){ if(at.indexOf(x)<0) at.push(x); } else other = true; } };
+  add(await qrDetect(cv));
+  if(at.length || !fundo) return { at:at, other:other };
+  const W = cv.width, H = cv.height;
+  const sw = Math.ceil(W*0.6), sh = Math.ceil(H*0.6);
+  const k = Math.max(sw,sh) < 1600 ? 2 : 1;
+  const tile = document.createElement("canvas"); tile.width = sw*k; tile.height = sh*k;
+  const tx = tile.getContext("2d",{willReadFrequently:true});
+  for(const fy of [0,0.2,0.4]) for(const fx of [0,0.2,0.4]){
+    tx.fillStyle = "#fff"; tx.fillRect(0,0,tile.width,tile.height);
+    tx.drawImage(cv, Math.round(W*fx), Math.round(H*fy), sw, sh, 0, 0, tile.width, tile.height);
+    add(await qrDetect(tile));
+    if(at.length){ tile.width = tile.height = 0; return { at:at, other:other }; }
+  }
+  tile.width = tile.height = 0;
+  return { at:at, other:other };
+}
+async function qrPdfPage(page){
+  const base = page.getViewport({scale:1});
+  const md = Math.max(base.width, base.height);
+  const res = { at:[], other:false };
+  const scales = [Math.min(2.5, 2600/md), Math.min(4.2, 3800/md)];
+  for(let s=0;s<scales.length;s++){
+    const vp = page.getViewport({scale:scales[s]});
+    const cv = document.createElement("canvas");
+    cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+    const cx = cv.getContext("2d",{willReadFrequently:true});
+    cx.fillStyle = "#fff"; cx.fillRect(0,0,cv.width,cv.height);
+    await page.render({canvasContext:cx, viewport:vp}).promise;
+    const q = await qrScan(cv, s===scales.length-1);
+    cv.width = cv.height = 0;
+    if(q.other) res.other = true;
+    if(q.at.length){ res.at = q.at; break; }
+  }
+  return res;
+}
+async function qrImageCanvas(f){
+  let src = null, w = 0, hh = 0;
+  try{ src = await createImageBitmap(f); w = src.width; hh = src.height; }
+  catch(e){
+    try{
+      const url = URL.createObjectURL(f);
+      const im = new Image();
+      await new Promise((res,rej)=>{ im.onload = res; im.onerror = rej; im.src = url; });
+      src = im; w = im.naturalWidth; hh = im.naturalHeight;
+    }catch(e2){ return null; }
+  }
+  if(!w || !hh) return null;
+  const md = Math.max(w,hh);
+  const k = md > 3200 ? 3200/md : 1;
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(w*k)); cv.height = Math.max(1, Math.round(hh*k));
+  const cx = cv.getContext("2d",{willReadFrequently:true});
+  cx.fillStyle = "#fff"; cx.fillRect(0,0,cv.width,cv.height);
+  cx.drawImage(src, 0, 0, cv.width, cv.height);
+  if(src.close) src.close();
+  return cv;
+}
+/* duplicadas: mesmo emitente e mesmo ATCUD; sem ATCUD, mesmo emitente, número e data */
+function qrKey(f){
+  const hh = String(f.H||"").trim();
+  if(hh && hh!=="0") return String(f.A||"").trim()+"|H|"+hh;
+  return String(f.A||"").trim()+"|G|"+String(f.G||"").trim()+"|"+String(f.F||"").trim();
+}
+function qrMarkDups(list){
+  const first = new Map();
+  list.forEach((r,i)=>{
+    const k = qrKey(r.f);
+    if(first.has(k)) r.dup = first.get(k); else { first.set(k,i); r.dup = -1; }
+  });
+}
+
+/* novo nome: NIF emitente - mês.ano - tipo - 5 últimos caracteres do n.º (o que não for
+   dígito vira «.», e se faltarem caracteres põem-se zeros à frente) - total (vírgula decimal) */
+function qrNewName(f){
+  const cl = x=>String(x==null?"":x).trim().replace(/[\\\/:*?"<>|\u0000-\u001f]/g,".");
+  const A = cl(f.A), D = cl(f.D), G = String(f.G==null?"":f.G).trim();
+  const F = String(f.F==null?"":f.F).trim(), O = String(f.O==null?"":f.O).trim().replace(",",".");
+  if(!A || !D || !G || !/^\d{8}$/.test(F) || !/^-?\d+(\.\d+)?$/.test(O)) return "";
+  const mes = F.slice(4,6)+"."+F.slice(0,4);
+  const id = Array.from(G).slice(-5).map(c=>/[0-9]/.test(c)?c:".").join("").padStart(5,"0");
+  const tot = String(parseFloat(O)).replace(".",",");
+  return [A, mes, D, id, tot].join(" - ");
+}
+function qrExt(name){ const m = String(name||"").match(/\.[A-Za-z0-9]{1,5}$/); return m ? m[0].toLowerCase() : ""; }
+
+
+async function qrOne(it, name, rows, un){
+  const seen = new Set(); let got = 0;
+  const take = (list, page)=>{
+    let n = 0;
+    for(const txt of list){
+      const f = parseAtQr(txt); if(!f) continue;
+      n++;
+      if(seen.has(txt)) continue;      /* a mesma fatura impressa em várias páginas conta uma vez */
+      seen.add(txt); rows.push({ file:name, page:page, f:f, dup:-1, src:it }); got++;
+    }
+    return n;
+  };
+  if(qrIsPdf(it)){
+    const buf = new Uint8Array(await it.arrayBuffer());
+    const js = await window.pdfjsLib.getDocument({data:buf, isEvalSupported:false}).promise;
+    let other = false; const semQr = [];
+    for(let k=0;k<js.numPages;k++){
+      const page = await js.getPage(k+1);
+      const r = await qrPdfPage(page);
+      if(!take(r.at, k+1)) semQr.push(k+1);
+      if(r.other) other = true;
+      try{ page.cleanup(); }catch(e){}
+      await yield_();
+    }
+    try{ await js.destroy(); }catch(e){}
+    if(!got) un.push({ file:name, page:"", why:other?"qrR1":"qrR0" });
+    else if(semQr.length) un.push({ file:name, page:semQr.join(", "), why:"qrR4" });
+    return;
+  }
+  const cv = await qrImageCanvas(it);
+  if(!cv){ un.push({ file:name, page:"", why:"qrR3" }); return; }
+  const r = await qrScan(cv, true);
+  cv.width = cv.height = 0;
+  take(r.at, "");
+  if(!got) un.push({ file:name, page:"", why:r.other?"qrR1":"qrR0" });
+}
+
+/* estado da última leitura */
+let ROWS = [], UN = [], NFILES = 0, OFF = new Set(), BUSY = false;
+const kept = ()=>ROWS.filter((r,i)=>!OFF.has(i));
+
+async function qrRun(files){
+  files = Array.from(files||[]).filter(f=>qrIsPdf(f) || qrIsImg(f));
+  if(!files.length || BUSY) return;
+  BUSY = true;
+  const card = $("qr-card"); if(card) card.classList.remove("closed");
+  msg("");
+  progOn(tp("qrLibs"));
+  const needPdf = files.some(qrIsPdf);
+  const libsOk = (await need("jsqr")) && (!needPdf || await need("pdf"));
+  await qrInit();
+  if(!libsOk && !QRNATIVE){ progOff(); msg(t("qrLibErr"),"err"); BUSY = false; return; }
+  if(needPdf && !window.pdfjsLib){ progOff(); msg(t("qrLibErr"),"err"); BUSY = false; return; }
+  const rows = [], un = [];
+  for(let i=0;i<files.length;i++){
+    const it = files[i], name = it.name;
+    progSet(i, files.length, tp("qrWork")+" "+name);
+    await paint();
+    const un0 = un.length;
+    try{ await qrOne(it, name, rows, un); }
+    catch(e){ console.error(e); un.push({ file:name, page:"", why:"qrR2" }); }
+    for(let q=un0; q<un.length; q++) un[q].src = it;
+  }
+  progOff();
+  ROWS = rows; UN = un; NFILES = files.length; OFF = new Set();
+  BUSY = false;
+  draw();
+  const res = $("qr-res"); if(res && res.scrollIntoView) res.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function qrHeads(){ return [tp("qrColFile")].concat(QRCODES.map(qrLabel), [tp("qrColPage"), tp("qrColDup"), tp("qrColNew")]); }
+
+let TRS = [];
+/* repetidas e resumo, sem refazer a tabela (para não perder o clique numa célula) */
+function marks(){
+  const k = kept(); qrMarkDups(k);
+  if(ROWS.length) $("qr-sum").innerHTML = t("qrSum",{ n:k.length, f:NFILES, d:k.filter(r=>r.dup>=0).length, u:UN.length });
+  ROWS.forEach((r,i)=>{
+    const tr = TRS[i]; if(!tr) return;
+    const isOff = OFF.has(i);
+    const dupe = !isOff && r.dup>=0;
+    tr.className = isOff ? "off" : (dupe ? "dup" : "");
+    const dc = tr.querySelector("td.dp");
+    if(dc) dc.textContent = dupe ? tp("qrDupOf",{ n:ROWS.indexOf(k[r.dup])+1, f:k[r.dup].file }) : "";
+  });
+}
+function draw(){
+  TRS = [];
+  const res = $("qr-res");
+  if(!ROWS.length && !UN.length){ res.classList.add("hidden"); return; }
+  res.classList.remove("hidden");
+  $("qr-xlsx").innerHTML = (typeof ICON!=="undefined"&&ICON.download?ICON.download+" ":"") + esc(tp("qrXlsx"));
+  $("qr-zip").textContent = tp("qrZip");
+  $("qr-clear").innerHTML = (typeof ICON!=="undefined"&&ICON.x?ICON.x+" ":"") + esc(tp("qrClear"));
+  const k = kept(); qrMarkDups(k);
+  const has = ROWS.length>0;
+  $("qr-xlsx").disabled = !k.length;
+  $("qr-zip").disabled = !k.length && !UN.length;
+  $("qr-sum").innerHTML = has ? t("qrSum",{ n:k.length, f:NFILES, d:k.filter(r=>r.dup>=0).length, u:UN.length }) : t("qrNone");
+  $("qr-hint").textContent = has ? tp("qrHint")+" "+tp("qrHint2") : "";
+  $("qr-hint").classList.toggle("hidden", !has);
+  const wrap = $("qr-wrap");
+  wrap.classList.toggle("hidden", !has);
+  if(has){
+    const tb = document.createElement("table"); tb.id = "qr-tbl";
+    const th = document.createElement("thead"), hr = document.createElement("tr");
+    hr.appendChild(document.createElement("th"));
+    for(const x of qrHeads()){ const c = document.createElement("th"); c.textContent = x; hr.appendChild(c); }
+    th.appendChild(hr); tb.appendChild(th);
+    const bd = document.createElement("tbody");
+    ROWS.forEach((r,i)=>{
+      const isOff = OFF.has(i);
+      const tr = document.createElement("tr");
+      const n = document.createElement("td"); n.className = "n"; n.textContent = String(i+1); n.title = tp("qrOff");
+      n.onclick = ()=>{ if(OFF.has(i)) OFF.delete(i); else OFF.add(i); draw(); };
+      tr.appendChild(n);
+      const cell = (val, set, cls)=>{
+        const td = document.createElement("td"); td.textContent = val==null?"":String(val);
+        if(cls) td.className = cls;
+        if(set){
+          td.contentEditable = "true"; td.spellcheck = false;
+          td.oninput = ()=>{ set(td.textContent); const nn = tr.querySelector("td.nn"); if(nn) nn.textContent = qrNewName(r.f); };
+          td.onblur = ()=>marks();
+        }
+        tr.appendChild(td);
+      };
+      cell(r.file, v=>{ r.file = v; });
+      for(const c of QRCODES) cell(r.f[c]||"", v=>{ r.f[c] = v; }, QRMONEY.has(c)?"money":"");
+      cell(String(r.page||""), null);
+      if(isOff) tr.className = "off";
+      cell("", null, "dp");
+      cell(qrNewName(r.f), null, "nn");
+      bd.appendChild(tr);
+      TRS[i] = tr;
+    });
+    tb.appendChild(bd);
+    /* mantém o foco/scroll quando se redesenha depois de editar */
+    const sx = wrap.scrollLeft, sy = wrap.scrollTop;
+    wrap.innerHTML = ""; wrap.appendChild(tb);
+    wrap.scrollLeft = sx; wrap.scrollTop = sy;
+    marks();
+  }
+  const u = $("qr-un");
+  if(UN.length){
+    u.classList.remove("hidden");
+    let h = '<h3>'+esc(tp("qrUnT"))+'</h3><div class="tblwrap"><table><thead><tr><th>'+esc(tp("qrColFile"))+'</th><th>'+esc(tp("qrColWhy"))+'</th></tr></thead><tbody>';
+    for(const x of UN) h += '<tr><td>'+esc(x.file)+'</td><td>'+esc(tp(x.why,{p:x.page}))+'</td></tr>';
+    u.innerHTML = h + '</tbody></table></div>';
+  } else { u.classList.add("hidden"); u.innerHTML = ""; }
+}
+
+const QRX = {
+ pt:{ sheet:"Faturas", legend:"Legenda", notices:"Avisos",
+   bands:{doc:"Documento", con:"Continente  ·  PT", mad:"Madeira  ·  PT-MA", aco:"Açores  ·  PT-AC", tot:"Totais e outros", val:"Validação", obs:"Observações"},
+   reg:["Espaço fiscal","Base isenta","Base reduzida","IVA reduzida","Base intermédia","IVA intermédia","Base normal","IVA normal"],
+   doc:["Ficheiro","NIF emitente","NIF adquirente","País","Tipo doc.","Estado","Data","Identificação","ATCUD"],
+   tot:["Não sujeito a IVA","Imposto do Selo","Total de impostos","Total do documento","Retenções"],
+   val:["Hash","N.º certificado"],
+   obs:["Outras informações","Página","Duplicada de","Novo nome do ficheiro"],
+   nwhy:"Motivo",
+   leg:{ title:"Como ler esta folha",
+     intro:"O código QR das faturas portuguesas separa os valores por espaço fiscal. Portugal tem três: Continente, Madeira e Açores. Por isso a folha tem três blocos de colunas, com os mesmos campos em cada um. Numa fatura normal só um bloco vem preenchido — quase sempre o Continente; os outros ficam vazios.",
+     h1:["Espaço fiscal","Código","Quando aparece"],
+     rows1:[["Continente","PT","Operações no território continental."],["Madeira","PT-MA","Operações na Região Autónoma da Madeira."],["Açores","PT-AC","Operações na Região Autónoma dos Açores."]],
+     h2:["Campo de cada bloco","O que significa"],
+     rows2:[["Espaço fiscal","Código da região (PT, PT-MA ou PT-AC)."],["Base isenta","Valor das operações isentas de IVA."],["Base / IVA reduzida","Base e imposto à taxa reduzida."],["Base / IVA intermédia","Base e imposto à taxa intermédia."],["Base / IVA normal","Base e imposto à taxa normal."]],
+     foot:"As taxas de IVA são diferentes em cada região. «Total do documento» é o valor final da fatura. Se uma coluna estiver vazia, é porque a fatura não tem valores nessa região ou nessa taxa." } },
+ en:{ sheet:"Invoices", legend:"Key", notices:"Notices",
+   bands:{doc:"Document", con:"Mainland  ·  PT", mad:"Madeira  ·  PT-MA", aco:"Azores  ·  PT-AC", tot:"Totals & others", val:"Validation", obs:"Notes"},
+   reg:["Tax region","Exempt base","Reduced base","Reduced VAT","Interm. base","Interm. VAT","Standard base","Standard VAT"],
+   doc:["File","Issuer NIF","Buyer NIF","Country","Doc type","Status","Date","Identification","ATCUD"],
+   tot:["Not subject to VAT","Stamp duty","Total taxes","Document total","Withholding"],
+   val:["Hash","Certificate no."],
+   obs:["Other information","Page","Duplicate of","New file name"],
+   nwhy:"Reason",
+   leg:{ title:"How to read this sheet",
+     intro:"The QR code on Portuguese invoices splits the amounts by tax region. Portugal has three: Mainland, Madeira and Azores. That is why the sheet has three blocks of columns, each with the same fields. On a normal invoice only one block is filled in — almost always Mainland; the others stay empty.",
+     h1:["Tax region","Code","When it appears"],
+     rows1:[["Mainland","PT","Operations in mainland Portugal."],["Madeira","PT-MA","Operations in the Autonomous Region of Madeira."],["Azores","PT-AC","Operations in the Autonomous Region of the Azores."]],
+     h2:["Field in each block","What it means"],
+     rows2:[["Tax region","Region code (PT, PT-MA or PT-AC)."],["Exempt base","Amount of VAT-exempt operations."],["Reduced base / VAT","Base and tax at the reduced rate."],["Interm. base / VAT","Base and tax at the intermediate rate."],["Standard base / VAT","Base and tax at the standard rate."]],
+     foot:"VAT rates differ by region. “Document total” is the final amount of the invoice. An empty column means the invoice has no amounts in that region or at that rate." } },
+ es:{ sheet:"Facturas", legend:"Leyenda", notices:"Avisos",
+   bands:{doc:"Documento", con:"Continente  ·  PT", mad:"Madeira  ·  PT-MA", aco:"Azores  ·  PT-AC", tot:"Totales y otros", val:"Validación", obs:"Observaciones"},
+   reg:["Espacio fiscal","Base exenta","Base reducida","IVA reducida","Base intermedia","IVA intermedia","Base normal","IVA normal"],
+   doc:["Fichero","NIF emisor","NIF adquirente","País","Tipo doc.","Estado","Fecha","Identificación","ATCUD"],
+   tot:["No sujeto a IVA","Impuesto de sello","Total de impuestos","Total del documento","Retenciones"],
+   val:["Hash","N.º certificado"],
+   obs:["Otras informaciones","Página","Duplicada de","Nuevo nombre del fichero"],
+   nwhy:"Motivo",
+   leg:{ title:"Cómo leer esta hoja",
+     intro:"El código QR de las facturas portuguesas separa los importes por espacio fiscal. Portugal tiene tres: Continente, Madeira y Azores. Por eso la hoja tiene tres bloques de columnas, con los mismos campos en cada uno. En una factura normal solo un bloque viene relleno —casi siempre el Continente—; los demás quedan vacíos.",
+     h1:["Espacio fiscal","Código","Cuándo aparece"],
+     rows1:[["Continente","PT","Operaciones en el territorio continental."],["Madeira","PT-MA","Operaciones en la Región Autónoma de Madeira."],["Azores","PT-AC","Operaciones en la Región Autónoma de las Azores."]],
+     h2:["Campo de cada bloque","Qué significa"],
+     rows2:[["Espacio fiscal","Código de la región (PT, PT-MA o PT-AC)."],["Base exenta","Importe de las operaciones exentas de IVA."],["Base / IVA reducida","Base e impuesto al tipo reducido."],["Base / IVA intermedia","Base e impuesto al tipo intermedio."],["Base / IVA normal","Base e impuesto al tipo normal."]],
+     foot:"Los tipos de IVA son distintos en cada región. «Total del documento» es el importe final de la factura. Una columna vacía significa que la factura no tiene importes en esa región o en ese tipo." } }
+};
+const QX_BANDS=[
+ {k:'doc', band:'1F3A5F', sub:'E1E7EF'},
+ {k:'con', band:'1C5FD4', sub:'DCE8FB'},
+ {k:'mad', band:'1F7A4D', sub:'DDEFE4'},
+ {k:'aco', band:'A8670E', sub:'FBECD6'},
+ {k:'tot', band:'4B3B8F', sub:'E7E2F4'},
+ {k:'val', band:'566270', sub:'E9ECF0'},
+ {k:'obs', band:'0E6E6E', sub:'DEEFEF'}
+];
+function qxCol(n){ let s=''; n++; while(n){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=(n-m-1)/26; } return s; }
+function qxSerial(d){ return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(1899,11,30))/864e5); }
+function qxEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function qxStyles(){
+  const fonts=[
+   '<font><sz val="11"/><name val="Calibri"/></font>',
+   '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>',
+   '<font><b/><sz val="11"/><color rgb="FF1A2430"/><name val="Calibri"/></font>',
+   '<font><b/><sz val="16"/><color rgb="FF15202C"/><name val="Calibri"/></font>'
+  ];
+  const fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'];
+  const fi={};
+  for(const b of QX_BANDS){ fi['b_'+b.k]=fills.length; fills.push(`<fill><patternFill patternType="solid"><fgColor rgb="FF${b.band}"/></patternFill></fill>`);
+    fi['s_'+b.k]=fills.length; fills.push(`<fill><patternFill patternType="solid"><fgColor rgb="FF${b.sub}"/></patternFill></fill>`); }
+  fi.red=fills.length; fills.push('<fill><patternFill patternType="solid"><fgColor rgb="FFF7DCD8"/></patternFill></fill>');
+  fi.head=fills.length; fills.push('<fill><patternFill patternType="solid"><fgColor rgb="FF1F3A5F"/></patternFill></fill>');
+  fi.soft=fills.length; fills.push('<fill><patternFill patternType="solid"><fgColor rgb="FFF1F4F8"/></patternFill></fill>');
+  const thin='<left style="thin"><color rgb="FFC7CED6"/></left><right style="thin"><color rgb="FFC7CED6"/></right><top style="thin"><color rgb="FFC7CED6"/></top><bottom style="thin"><color rgb="FFC7CED6"/></bottom>';
+  const borders=['<border><left/><right/><top/><bottom/><diagonal/></border>',`<border>${thin}<diagonal/></border>`];
+  const nf=[['164','dd/mm/yyyy'],['165','0.00']];
+  const xfs=[]; const X=o=>{xfs.push(o);return xfs.length-1;};
+  const alC='<alignment horizontal="center" vertical="center" wrapText="1"/>';
+  const S={};
+  S.def=X({f:0,fl:0,b:0,n:0});
+  for(const b of QX_BANDS) S['band_'+b.k]=X({f:1,fl:fi['b_'+b.k],b:1,n:0,al:alC});
+  for(const b of QX_BANDS) S['sub_'+b.k]=X({f:2,fl:fi['s_'+b.k],b:1,n:0,al:alC});
+  S.text=X({f:0,fl:0,b:1,n:0,al:'<alignment vertical="center"/>'});
+  S.center=X({f:0,fl:0,b:1,n:0,al:'<alignment horizontal="center" vertical="center"/>'});
+  S.money=X({f:0,fl:0,b:1,n:165,al:'<alignment horizontal="right" vertical="center"/>'});
+  S.date=X({f:0,fl:0,b:1,n:164,al:'<alignment horizontal="center" vertical="center"/>'});
+  S.dup=X({f:0,fl:fi.red,b:1,n:0,al:'<alignment vertical="center" wrapText="1"/>'});
+  S.legT=X({f:3,fl:0,b:0,n:0,al:'<alignment vertical="center"/>'});
+  S.legB=X({f:0,fl:0,b:0,n:0,al:'<alignment vertical="top" wrapText="1"/>'});
+  S.legTh=X({f:1,fl:fi.head,b:1,n:0,al:'<alignment horizontal="left" vertical="center"/>'});
+  S.legTd=X({f:0,fl:fi.soft,b:1,n:0,al:'<alignment vertical="top" wrapText="1"/>'});
+  S.legCode=X({f:2,fl:fi.soft,b:1,n:0,al:'<alignment horizontal="center" vertical="center"/>'});
+  const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="${nf.length}">${nf.map(n=>`<numFmt numFmtId="${n[0]}" formatCode="${qxEsc(n[1])}"/>`).join('')}</numFmts>
+<fonts count="${fonts.length}">${fonts.join('')}</fonts>
+<fills count="${fills.length}">${fills.join('')}</fills>
+<borders count="${borders.length}">${borders.join('')}</borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="${xfs.length}">${xfs.map(o=>`<xf numFmtId="${o.n}" fontId="${o.f}" fillId="${o.fl}" borderId="${o.b}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1">${o.al||''}</xf>`).join('')}</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+  return {xml, S};
+}
+function qxCell(ref,c){
+  if(!c || c.v===''||c.v==null) return `<c r="${ref}" s="${c?c.s:0}"/>`;
+  if(c.t==='n') return Number.isFinite(c.v) ? `<c r="${ref}" s="${c.s}"><v>${c.v}</v></c>` : `<c r="${ref}" s="${c.s}"/>`;
+  if(c.t==='d') return `<c r="${ref}" s="${c.s}"><v>${qxSerial(c.v)}</v></c>`;
+  return `<c r="${ref}" s="${c.s}" t="inlineStr"><is><t xml:space="preserve">${qxEsc(c.v)}</t></is></c>`;
+}
+function qxRow(r, cells){ let s=`<row r="${r}">`; for(const c of cells){ s+=qxCell(c.ref,c); } return s+'</row>'; }
+
+/* devolve um Blob .xlsx com a folha Faturas (agrupada), a Legenda e, se houver, os Avisos */
+async function qrBuildXlsx(k, un){
+  const L = QRX[LANG] || QRX.pt;
+  const st = qxStyles(), S = st.S;
+  /* plano das colunas */
+  const cols=[]; const add=(code,grp,kind,w)=>cols.push({code,grp,kind,w});
+  add('file','doc','text',34); add('A','doc','center',14); add('B','doc','center',14);
+  add('C','doc','center',8); add('D','doc','center',9); add('E','doc','center',8);
+  add('F','doc','date',12); add('G','doc','text',20); add('H','doc','text',20);
+  for(const [g,gk] of [['con','I'],['mad','J'],['aco','K']]) for(let i=1;i<=8;i++) add(gk+i,g,i===1?'center':'money',i===1?12:13);
+  add('L','tot','money',15); add('M','tot','money',15); add('N','tot','money',15); add('O','tot','money',16); add('P','tot','money',14);
+  add('Q','val','center',10); add('R','val','center',13);
+  add('S','obs','text',24); add('page','obs','center',8); add('dup','obs','dup',26); add('newname','obs','text',40);
+  /* sub-cabeçalhos por coluna */
+  const subLabel={}; L.doc.forEach((x,i)=>subLabel[['file','A','B','C','D','E','F','G','H'][i]]=x);
+  for(const gk of ['I','J','K']) for(let i=1;i<=8;i++) subLabel[gk+i]=L.reg[i-1];
+  ['L','M','N','O','P'].forEach((c,i)=>subLabel[c]=L.tot[i]);
+  ['Q','R'].forEach((c,i)=>subLabel[c]=L.val[i]);
+  ['S','page','dup','newname'].forEach((c,i)=>subLabel[c]=L.obs[i]);
+
+  /* linha 1 (bandas) e 2 (sub-cabeçalhos) */
+  const merges=[]; const r1=[], r2=[];
+  let i=0;
+  while(i<cols.length){ let j=i; while(j<cols.length && cols[j].grp===cols[i].grp) j++;
+    const g=cols[i].grp;
+    r1.push({ref:qxCol(i)+'1', v:L.bands[g], t:'s', s:S['band_'+g]});
+    for(let c=i+1;c<j;c++) r1.push({ref:qxCol(c)+'1', v:'', s:S['band_'+g]});
+    if(j-i>1) merges.push(qxCol(i)+'1:'+qxCol(j-1)+'1');
+    for(let c=i;c<j;c++) r2.push({ref:qxCol(c)+'2', v:subLabel[cols[c].code], t:'s', s:S['sub_'+g]});
+    i=j;
+  }
+  let body = `<row r="1" ht="22" customHeight="1">${r1.map(c=>qxCell(c.ref,c)).join('')}</row>`
+           + `<row r="2" ht="30" customHeight="1">${r2.map(c=>qxCell(c.ref,c)).join('')}</row>`;
+  /* dados */
+  k.forEach((r,ri)=>{
+    const R=ri+3; const cells=[];
+    cols.forEach((cd,c)=>{
+      const ref=qxCol(c)+R; let cell;
+      if(cd.code==='file') cell={ref,v:r.file||'',t:'s',s:S.text};
+      else if(cd.code==='page') cell={ref,v:r.page==null?'':String(r.page),t:'s',s:S.center};
+      else if(cd.code==='dup'){ const d = r.dup>=0 ? tp("qrDupOf",{n:r.dup+3,f:k[r.dup].file}) : ''; cell={ref,v:d,t:'s',s:d?S.dup:S.text}; }
+      else if(cd.code==='newname') cell={ref,v:qrNewName(r.f)||'',t:'s',s:S.text};
+      else {
+        const raw = String(r.f[cd.code]==null?'':r.f[cd.code]).trim();
+        if(!raw) cell={ref,v:'',s:(cd.kind==='money'?S.money:cd.kind==='date'?S.date:cd.kind==='center'?S.center:S.text)};
+        else if(cd.kind==='money' && /^-?\d+(\.\d+)?$/.test(raw)) cell={ref,v:parseFloat(raw),t:'n',s:S.money};
+        else if(cd.kind==='date' && /^\d{8}$/.test(raw)){ const y=+raw.slice(0,4),mo=+raw.slice(4,6),da=+raw.slice(6,8),dt=new Date(y,mo-1,da);
+          cell=(dt.getMonth()===mo-1&&dt.getDate()===da)?{ref,v:dt,t:'d',s:S.date}:{ref,v:raw,t:'s',s:S.date}; }
+        else cell={ref,v:raw,t:'s',s:(cd.kind==='center'?S.center:S.text)};
+      }
+      cells.push(cell);
+    });
+    body += qxRow(R, cells);
+  });
+  const lastCol=qxCol(cols.length-1), lastRow=k.length+2;
+  const colsXml='<cols>'+cols.map((c,idx)=>`<col min="${idx+1}" max="${idx+1}" width="${c.w}" customWidth="1"/>`).join('')+'</cols>';
+  const mergeXml=merges.length?`<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:'';
+  /* a ordem dos elementos conta para o Excel: dimension, sheetViews, sheetFormatPr, cols,
+     sheetData, depois autoFilter e SÓ DEPOIS mergeCells. */
+  const sheet1=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<dimension ref="A1:${lastCol}${lastRow}"/>
+<sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/></sheetView></sheetViews>
+<sheetFormatPr defaultRowHeight="15"/>
+${colsXml}
+<sheetData>${body}</sheetData>
+<autoFilter ref="A2:${lastCol}${lastRow}"/>
+${mergeXml}
+</worksheet>`;
+
+  /* folha Legenda */
+  const lg=L.leg; const lr=[]; let rn=0;
+  const row=(cells)=>{ rn++; return cells.map((c,ci)=>({ref:qxCol(ci)+rn, v:c.v, t:c.t, s:c.s})); };
+  const push=(cells,ht)=>{ const cs=row(cells); lr.push(`<row r="${rn}"${ht?` ht="${ht}" customHeight="1"`:''}>${cs.map(c=>qxCell(c.ref,c)).join('')}</row>`); };
+  push([{v:lg.title,t:'s',s:S.legT}],26);
+  push([{v:lg.intro,t:'s',s:S.legB}],64);
+  push([{v:'',s:S.def}]);
+  push(lg.h1.map(x=>({v:x,t:'s',s:S.legTh})));
+  for(const rr of lg.rows1) push([{v:rr[0],t:'s',s:S.legCode},{v:rr[1],t:'s',s:S.legCode},{v:rr[2],t:'s',s:S.legTd}]);
+  push([{v:'',s:S.def}]);
+  push(lg.h2.map(x=>({v:x,t:'s',s:S.legTh})));
+  for(const rr of lg.rows2) push([{v:rr[0],t:'s',s:S.legCode},{v:rr[1],t:'s',s:S.legTd}]);
+  push([{v:'',s:S.def}]);
+  push([{v:lg.foot,t:'s',s:S.legB}],56);
+  const legMerges=['A1:C1','A2:C2','A'+rn+':C'+rn];
+  const legend=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews>
+<cols><col min="1" max="1" width="24" customWidth="1"/><col min="2" max="2" width="48" customWidth="1"/><col min="3" max="3" width="42" customWidth="1"/></cols>
+<sheetData>${lr.join('')}</sheetData>
+<mergeCells count="${legMerges.length}">${legMerges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>
+</worksheet>`;
+
+  /* folha Avisos (opcional) */
+  let sheet3='', wbSheets=`<sheet name="${qxEsc(L.sheet).slice(0,31)}" sheetId="1" r:id="rId1"/><sheet name="${qxEsc(L.legend).slice(0,31)}" sheetId="2" r:id="rId2"/>`;
+  let rels=`<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`;
+  let ctOverride=`<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`;
+  if(un && un.length){
+    const a=[]; let n=0;
+    const prow=cells=>{ n++; a.push(qxRow(n, cells.map((c,ci)=>({ref:qxCol(ci)+n,v:c.v,t:'s',s:c.s})))); };
+    prow([{v:L.doc[0],s:S.legTh},{v:L.nwhy,s:S.legTh}]);
+    for(const u of un) prow([{v:u.file,s:S.legTd},{v:tp(u.why,{p:u.page}),s:S.legTd}]);
+    sheet3=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews>
+<cols><col min="1" max="1" width="40" customWidth="1"/><col min="2" max="2" width="80" customWidth="1"/></cols>
+<sheetData>${a.join('')}</sheetData>
+</worksheet>`;
+    wbSheets+=`<sheet name="${qxEsc(L.notices).slice(0,31)}" sheetId="3" r:id="rId3"/>`;
+    rels+=`<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>`;
+    ctOverride+=`<Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`;
+  }
+  const zip=new JSZip();
+  zip.file('[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+${ctOverride}
+<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`);
+  zip.folder('_rels').file('.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
+  const xl=zip.folder('xl');
+  xl.file('workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${wbSheets}</sheets></workbook>`);
+  xl.folder('_rels').file('workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>`);
+  xl.file('styles.xml', st.xml);
+  const wsf=xl.folder('worksheets');
+  wsf.file('sheet1.xml', sheet1);
+  wsf.file('sheet2.xml', legend);
+  if(sheet3) wsf.file('sheet3.xml', sheet3);
+  return zip.generateAsync({type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', compression:'DEFLATE'});
+}
+
+
+
+async function qrZip(k, un){
+  if(!(await need("zip"))){ msg(t("qrLibErr"),"err"); return; }
+  const porFich = new Map();
+  for(const r of k) porFich.set(r.src, (porFich.get(r.src)||0)+1);
+  const used = new Set(); const feitos = new Set();
+  let n = 0, aviso = 0;
+  const total = k.length + un.length;
+  progOn(tp("qrZipWork"));
+  const put = async (zip, src, base, marcado)=>{
+    const ext = qrExt(src.name);
+    let name = base, i = 1;
+    while(used.has((name+ext).toLowerCase())){ i++; name = base+" ("+i+")"; }
+    used.add((name+ext).toLowerCase());
+    zip.file(name+ext, new Uint8Array(await src.arrayBuffer()));
+    n++; if(marcado) aviso++;
+    progSet(n-1, total, tp("qrZipWork"));
+    await yield_();
+  };
+  const semExt = nm=>String(nm||"").replace(/\.[A-Za-z0-9]{1,5}$/,"");
+  try{
+    const zip = new window.JSZip();
+    for(const r of k){
+      if(!r.src || feitos.has(r.src)) continue;
+      feitos.add(r.src);
+      if(porFich.get(r.src)>1){ await put(zip, r.src, tp("qrPfxMulti")+" - "+semExt(r.src.name), true); continue; }
+      const nn = qrNewName(r.f);
+      if(nn) await put(zip, r.src, nn, false);
+      else await put(zip, r.src, tp("qrPfxInc")+" - "+semExt(r.src.name), true);
+    }
+    for(const u of un){
+      if(u.why==="qrR4" || !u.src || feitos.has(u.src)) continue;
+      feitos.add(u.src);
+      await put(zip, u.src, tp("qrPfxBad")+" - "+semExt(u.src.name), true);
+    }
+    progOff();
+    if(!n){ msg(t("qrZipOk",{n:0,s:0})); return; }
+    const blob = await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:3}});
+    const now = new Date(), p2 = x=>String(x).padStart(2,"0");
+    dl(blob, "faturas-renomeadas-"+now.getFullYear()+"-"+p2(now.getMonth()+1)+"-"+p2(now.getDate())+".zip");
+    msg(t("qrZipOk",{n:n,s:aviso}),"ok");
+  }catch(e){ console.error(e); progOff(); msg(t("qrZipErr"),"err"); }
+}
+
+async function qrExport(k, un){
+  if(!(await need("zip"))){ msg(t("qrLibErr"),"err"); return; }
+  qrMarkDups(k);
+  progOn(tp("qrXlsx"));
+  try{
+    const blob = await qrBuildXlsx(k, un);
+    const now = new Date(), p2 = n=>String(n).padStart(2,"0");
+    const name = "faturas-qr-"+now.getFullYear()+"-"+p2(now.getMonth()+1)+"-"+p2(now.getDate())+".xlsx";
+    dl(blob, name);
+    progOff();
+    msg(esc(tp("qrXlsxOk",{f:name})),"ok");
+  }catch(e){ console.error(e); progOff(); msg(t("qrXlsxErr"),"err"); }
+}
+
+/* ---- ligações ---- */
+const drop = $("qr-drop"), file = $("qr-file");
+drop.addEventListener("click", ()=>file.click());
+drop.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); file.click(); } });
+drop.addEventListener("dragover", e=>{ e.preventDefault(); drop.classList.add("hover"); });
+drop.addEventListener("dragleave", ()=>drop.classList.remove("hover"));
+drop.addEventListener("drop", e=>{ e.preventDefault(); drop.classList.remove("hover"); if(e.dataTransfer.files.length) qrRun(e.dataTransfer.files); });
+file.addEventListener("change", e=>{ const f = Array.from(e.target.files||[]); e.target.value = ""; if(f.length) qrRun(f); });
+$("qr-xlsx").addEventListener("click", ()=>qrExport(kept(), UN));
+$("qr-zip").addEventListener("click", ()=>qrZip(kept(), UN));
+$("qr-clear").addEventListener("click", ()=>{ ROWS = []; UN = []; NFILES = 0; OFF = new Set(); msg(""); draw(); });
+
+/* a app redesenha a tabela quando muda o idioma */
+const _applyLang = window.applyLang;
+if(typeof _applyLang === "function"){
+  window.applyLang = function(lang){ const r = _applyLang.apply(this, arguments); try{ draw(); }catch(e){} return r; };
+}
+/* PDF e imagens largados na zona principal vêm para aqui */
+window.qrFromMainDrop = function(files){
+  const f = Array.from(files||[]).filter(x=>qrIsPdf(x) || qrIsImg(x));
+  if(!f.length) return false;
+  qrRun(f).then(()=>{ if(ROWS.length || UN.length) msg(t("qrRouted")); });
+  return true;
+};
+})();
+
+</script>
+<script>
+/* =====================================================================
+   Monetia Accounts — interface nova (passos, ferramentas, resultado)
+   Só mexe na apresentação: a conciliação, o Excel e as faturas QR
+   continuam a ser feitos pelo código de sempre.
+   ===================================================================== */
+(function(){
+"use strict";
+const UI = {
+ pt:{
+  uiHelp:"Instruções",
+  uiLead:"Encontra as linhas que se anulam — fatura e pagamento, notas de crédito, um pagamento que salda várias faturas — e mostra o que fica em aberto.",
+  uiPrivacy:"Os ficheiros nunca saem do teu computador",
+  uiS1:"O que queres fazer?",
+  uiToolRec:"Conciliar contas", uiToolRecD:"Marca as linhas que somam zero e mostra o saldo em aberto.",
+  uiToolMrg:"Juntar folhas", uiToolMrgD:"Reúne as folhas de vários Excel num só ficheiro, com índice.",
+  uiToolQr:"Faturas (QR) → Excel", uiToolQrD:"Lê o código QR das faturas e cria um Excel, uma fatura por linha.",
+  uiS2:"Carrega os ficheiros", uiS2D:"Um ou vários Excel de uma vez: extratos de conta corrente de clientes, fornecedores, pessoal, Estado…",
+  uiS2Qr:"Carrega as faturas",
+  uiS3:"Confirma as opções e executa", uiS3D:"Se o ficheiro vem de um programa de contabilidade, escolhe-o — a app já sabe como se chamam as colunas.",
+  uiS3m:"Executa", uiS3Dm:"Todas as folhas de todos os ficheiros ficam num só Excel. Aqui não são precisas colunas especiais.",
+  uiAdv:"Opções avançadas",
+  uiRes:"Resultado", uiOk:"Conciliadas", uiNo:"Soltas",
+  uiSaldoS:"{p} das linhas ficaram conciliadas.", uiSaldoMrg:"Só juntar folhas: não há conciliação nesta ação.",
+  uiTabAll:"Todas", uiTabLoose:"Soltas", uiTabGroups:"Grupos",
+  uiFoot:"Tudo corre no teu navegador: os ficheiros são abertos na memória deste separador e desaparecem quando o fechas.",
+  dropMain:"Arrasta para aqui os teus Excel ou <b>escolhe ficheiros</b>",
+  dropSub:"Aceita .xlsx · .xlsm · .xlsb · .xls · .csv · .ods",
+  btnReset:"Começar de novo"
+ },
+ en:{
+  uiHelp:"Instructions",
+  uiLead:"Finds the lines that cancel each other out — invoice and payment, credit notes, one payment covering several invoices — and shows what is still open.",
+  uiPrivacy:"Your files never leave your computer",
+  uiS1:"What do you want to do?",
+  uiToolRec:"Reconcile accounts", uiToolRecD:"Flags the lines that sum to zero and shows the open balance.",
+  uiToolMrg:"Merge sheets", uiToolMrgD:"Gathers the sheets of several Excel files into one, with an index.",
+  uiToolQr:"Invoices (QR) → Excel", uiToolQrD:"Reads the QR code on invoices and builds an Excel file, one invoice per row.",
+  uiS2:"Add your files", uiS2D:"One or several Excel files at once: account statements for customers, suppliers, staff, tax authorities…",
+  uiS2Qr:"Add the invoices",
+  uiS3:"Check the options and run", uiS3D:"If the file comes from an accounting program, pick it — the app already knows what the columns are called.",
+  uiS3m:"Run", uiS3Dm:"Every sheet of every file goes into a single Excel file. No special columns are needed here.",
+  uiAdv:"Advanced options",
+  uiRes:"Result", uiOk:"Reconciled", uiNo:"Unmatched",
+  uiSaldoS:"{p} of the lines were reconciled.", uiSaldoMrg:"Merge sheets only: there is no reconciliation in this action.",
+  uiTabAll:"All", uiTabLoose:"Unmatched", uiTabGroups:"Groups",
+  uiFoot:"Everything runs in your browser: files are opened in this tab's memory and are gone when you close it.",
+  dropMain:"Drop your Excel files here or <b>choose files</b>",
+  dropSub:"Accepts .xlsx · .xlsm · .xlsb · .xls · .csv · .ods",
+  btnReset:"Start over"
+ },
+ es:{
+  uiHelp:"Instrucciones",
+  uiLead:"Encuentra las líneas que se anulan entre sí — factura y pago, notas de crédito, un pago que salda varias facturas — y muestra lo que queda abierto.",
+  uiPrivacy:"Los ficheros nunca salen de tu ordenador",
+  uiS1:"¿Qué quieres hacer?",
+  uiToolRec:"Conciliar cuentas", uiToolRecD:"Marca las líneas que suman cero y muestra el saldo pendiente.",
+  uiToolMrg:"Juntar hojas", uiToolMrgD:"Reúne las hojas de varios Excel en un solo fichero, con índice.",
+  uiToolQr:"Facturas (QR) → Excel", uiToolQrD:"Lee el código QR de las facturas y crea un Excel, una factura por fila.",
+  uiS2:"Carga los ficheros", uiS2D:"Uno o varios Excel a la vez: extractos de cuenta corriente de clientes, proveedores, personal, Hacienda…",
+  uiS2Qr:"Carga las facturas",
+  uiS3:"Revisa las opciones y ejecuta", uiS3D:"Si el fichero viene de un programa de contabilidad, elígelo: la app ya sabe cómo se llaman las columnas.",
+  uiS3m:"Ejecuta", uiS3Dm:"Todas las hojas de todos los ficheros quedan en un solo Excel. Aquí no hacen falta columnas especiales.",
+  uiAdv:"Opciones avanzadas",
+  uiRes:"Resultado", uiOk:"Conciliadas", uiNo:"Sueltas",
+  uiSaldoS:"El {p} de las líneas quedó conciliado.", uiSaldoMrg:"Solo juntar hojas: en esta acción no hay conciliación.",
+  uiTabAll:"Todas", uiTabLoose:"Sueltas", uiTabGroups:"Grupos",
+  uiFoot:"Todo funciona en tu navegador: los ficheros se abren en la memoria de esta pestaña y desaparecen al cerrarla.",
+  dropMain:"Arrastra aquí tus Excel o <b>elige ficheros</b>",
+  dropSub:"Acepta .xlsx · .xlsm · .xlsb · .xls · .csv · .ods",
+  btnReset:"Empezar de nuevo"
+ }
+};
+for(const lg of ["pt","en","es"]){
+  if(!I18N[lg]) continue;
+  const ico = k=>(typeof ICON!=="undefined" && ICON[k]) ? ICON[k]+" " : "";
+  Object.assign(I18N[lg], UI[lg]);
+  I18N[lg].btnReset = ico("refresh") + UI[lg].btnReset;
+}
+/* Instruções: o primeiro passo passou a ser escolher a ferramenta */
+const MAN1 = {
+ pt:['<li>Escolhe a <b>Ação</b>: <b>Conciliar contas</b> ou <b>Só juntar folhas</b>.</li>','<li>No passo <b>1</b>, escolhe o que queres fazer: <b>Conciliar contas</b>, <b>Juntar folhas</b> ou <b>Faturas (QR) → Excel</b> (esta última tem a sua própria secção mais abaixo).</li>'],
+ en:['<li>Choose the <b>Action</b>: <b>Reconcile accounts</b> or <b>Only merge sheets</b>.</li>','<li>In step <b>1</b>, choose what to do: <b>Reconcile accounts</b>, <b>Merge sheets</b> or <b>Invoices (QR) → Excel</b> (the last one has its own section further down).</li>'],
+ es:['<li>Elige la <b>Acción</b>: <b>Conciliar cuentas</b> o <b>Solo juntar hojas</b>.</li>','<li>En el paso <b>1</b>, elige qué quieres hacer: <b>Conciliar cuentas</b>, <b>Juntar hojas</b> o <b>Facturas (QR) → Excel</b> (esta última tiene su propia sección más abajo).</li>']
+};
+for(const lg in MAN1){ const m = I18N[lg] && I18N[lg].manual; if(typeof m==="string") I18N[lg].manual = m.replace(MAN1[lg][0], MAN1[lg][1]); }
+const $ = id=>document.getElementById(id);
+
+/* ---- idioma: lembrado neste navegador; na primeira visita, o do navegador ---- */
+const LKEY = "monetia_acc_lang";
+try{
+  let l = localStorage.getItem(LKEY);
+  if(!l){ const n = (navigator.language||"pt").slice(0,2).toLowerCase(); l = (n==="es"||n==="en") ? n : "pt"; }
+  if(I18N[l]) LANG = l;
+}catch(e){}
+
+/* ---- ferramenta escolhida (passo 1) ---- */
+function setTool(k){
+  if(["rec","mrg","qr"].indexOf(k)<0) k = "rec";
+  document.body.dataset.tool = k;
+  document.querySelectorAll(".tool").forEach(b=>b.setAttribute("aria-checked", b.dataset.tool===k ? "true" : "false"));
+  if(k!=="qr"){
+    const a = $("action");
+    if(a && a.value!==k){ a.value = k; a.dispatchEvent(new Event("change",{bubbles:true})); }
+  }
+}
+window.setTool = setTool;
+document.querySelectorAll(".tool").forEach(b=>{
+  b.addEventListener("click", ()=>setTool(b.dataset.tool));
+  b.addEventListener("keydown", e=>{
+    const all = [...document.querySelectorAll(".tool")], i = all.indexOf(b);
+    if(e.key==="ArrowRight"||e.key==="ArrowDown"){ e.preventDefault(); const n = all[(i+1)%all.length]; n.focus(); setTool(n.dataset.tool); }
+    if(e.key==="ArrowLeft"||e.key==="ArrowUp"){ e.preventDefault(); const n = all[(i+all.length-1)%all.length]; n.focus(); setTool(n.dataset.tool); }
+  });
+});
+setTool("rec");
+/* teclado na zona de largar */
+const drop = $("drop");
+if(drop) drop.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("file").click(); } });
+
+/* ---- PDF/imagens largados na zona dos Excel: muda para a ferramenta das faturas ---- */
+const qrMain = window.qrFromMainDrop;
+if(typeof qrMain==="function"){
+  window.qrFromMainDrop = function(files){ setTool("qr"); return qrMain(files); };
+}
+
+/* ---- resumo das opções avançadas ---- */
+function advSum(){
+  const s = $("adv-sum"); if(!s) return;
+  const tx = id=>{ const e = $(id); return e && e.options[e.selectedIndex] ? e.options[e.selectedIndex].textContent : ""; };
+  s.textContent = "· " + tx("tol") + " · " + plain("lblMax") + ": " + tx("maxg");
+}
+["tol","maxg"].forEach(id=>{ const e = $(id); if(e) e.addEventListener("change", advSum); });
+
+/* ---- resultado: barra conciliadas/soltas e contadores dos separadores ---- */
+function fmtPct(x){
+  return (x*100).toLocaleString(LANG==="en"?"en-GB":(LANG==="es"?"es-ES":"pt-PT"),{maximumFractionDigits:1}) + "%";
+}
+function extras(){
+  const E = (typeof FILES!=="undefined" && CUR>=0) ? FILES[CUR] : null;
+  const R = E && E.resultado ? E.resultado.resumen : null;
+  const sv = $("m-saldo"); if(sv && /^-/.test(sv.textContent)) sv.textContent = "\u2212" + sv.textContent.slice(1);
+  const meter = $("m-meter"), sub = $("m-saldo-s");
+  if(meter){
+    const bar = meter.querySelector("i");
+    if(R && R.total){
+      meter.classList.remove("empty");
+      bar.style.width = (100*R.ok/R.total).toFixed(2)+"%";
+      bar.style.borderRightWidth = (R.ok && R.no) ? "2px" : "0";
+      if(sub) sub.textContent = t("uiSaldoS").replace("{p}", fmtPct(R.ok/R.total));
+    } else {
+      meter.classList.add("empty"); bar.style.width = "0%";
+      if(sub) sub.textContent = E ? t("uiSaldoMrg") : "";
+    }
+  }
+  const W = window.__TBL || {};
+  const n = id=>W[id] ? W[id].rows.length.toLocaleString("de-DE") : "";
+  if($("cnt-all")) $("cnt-all").textContent = n("tbl");
+  if($("cnt-loose")) $("cnt-loose").textContent = R ? n("tbl-loose") : "";
+  if($("cnt-groups")) $("cnt-groups").textContent = (E && E.resultado) ? String(E.resultado.grupos.length) : "";
+}
+if(typeof window.render === "function"){
+  const _render = window.render;
+  window.render = function(){ const r = _render.apply(this, arguments); try{ extras(); }catch(e){ console.error(e); } return r; };
+}
+
+/* ---- idioma: guardar e voltar a escrever os desplegáveis ---- */
+const _applyLang = window.applyLang;
+window.applyLang = function(lang){
+  const r = _applyLang.apply(this, arguments);
+  try{ localStorage.setItem(LKEY, lang); }catch(e){}
+  if(window.__reenhance){
+    ["preset","mode","tol","maxg","sort"].forEach(id=>window.__reenhance(id));
+    if(window.__applyPreset) window.__applyPreset();
+    if(typeof sincronizarAccao==="function") sincronizarAccao();
+  }
+  document.querySelectorAll("#langs .lang").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===lang ? "true" : "false"));
+  advSum(); try{ extras(); }catch(e){}
+  return r;
+};
+window.addEventListener("load", ()=>{ advSum(); });
+})();
+
 </script>
 </body>
 </html>
