@@ -464,7 +464,8 @@ window.__hideBoot=function(){ if(window.__bootDone) return; window.__bootDone=1;
     .actionbar{gap:8px}
     .actionbar .sp{display:none}
     #run{flex:1 1 100%;height:46px;font-size:15px}
-    #demo,#reset{flex:1 1 0;min-width:0;padding:0 6px;font-size:13.5px}
+    #demo{flex:1 1 100%}
+    #reset{flex:1 1 100%;font-size:13.5px}
     .pending{flex:1 1 100%;order:-1}
     .saldo .v{font-size:34px}
     .legend .v{font-size:17px}
@@ -659,9 +660,10 @@ window.__hideBoot=function(){ if(window.__bootDone) return; window.__bootDone=1;
       </details>
       <div class="actionbar">
         <button id="run" class="btn" type="button" data-i18n="btnRun">Executar</button>
+        <button id="demo" class="btn ghost" type="button" data-i18n="btnDemo">Ver exemplo</button>
         <div id="pending" class="pending hidden"></div>
+        <div id="empty-hint" class="pending" data-i18n="uiEmpty"></div>
         <span class="sp"></span>
-        <button id="demo" class="btn quiet" type="button" data-i18n="btnDemo">Ver exemplo</button>
         <button id="reset" class="btn quiet" type="button" data-i18n="btnReset">Começar de novo</button>
       </div>
     </div>
@@ -2531,7 +2533,6 @@ document.querySelectorAll(".sec-head").forEach(hd=>hd.addEventListener("click",(
 window.addEventListener("load",()=>{
   initStylePanel();
   applyLang(LANG);
-  document.getElementById("demo").click();
   setTimeout(()=>{ if(window.__hideBoot) window.__hideBoot(); },120);
 });
 </script>
@@ -3601,7 +3602,8 @@ const UI = {
   uiFoot:"Tudo corre no teu navegador: os ficheiros são abertos na memória deste separador e desaparecem quando o fechas.",
   dropMain:"Arrasta para aqui os teus Excel ou <b>escolhe ficheiros</b>",
   dropSub:"Aceita .xlsx · .xlsm · .xlsb · .xls · .csv · .ods",
-  btnReset:"Começar de novo"
+  btnReset:"Começar de novo",
+  uiEmpty:"Ainda não há dados: carrega um ficheiro ou carrega em <b>Ver dados de exemplo</b> para ver como funciona."
  },
  en:{
   uiHelp:"Instructions", uiHome:"Home", uiHomeT:"Back to the Monetia home page",
@@ -3622,7 +3624,8 @@ const UI = {
   uiFoot:"Everything runs in your browser: files are opened in this tab's memory and are gone when you close it.",
   dropMain:"Drop your Excel files here or <b>choose files</b>",
   dropSub:"Accepts .xlsx · .xlsm · .xlsb · .xls · .csv · .ods",
-  btnReset:"Start over"
+  btnReset:"Start over",
+  uiEmpty:"No data yet: add a file or press <b>See sample data</b> to see how it works."
  },
  es:{
   uiHelp:"Instrucciones", uiHome:"Página principal", uiHomeT:"Volver a la página principal de Monetia",
@@ -3643,7 +3646,8 @@ const UI = {
   uiFoot:"Todo funciona en tu navegador: los ficheros se abren en la memoria de esta pestaña y desaparecen al cerrarla.",
   dropMain:"Arrastra aquí tus Excel o <b>elige ficheros</b>",
   dropSub:"Acepta .xlsx · .xlsm · .xlsb · .xls · .csv · .ods",
-  btnReset:"Empezar de nuevo"
+  btnReset:"Empezar de nuevo",
+  uiEmpty:"Todavía no hay datos: carga un fichero o pulsa <b>Ver datos de ejemplo</b> para ver cómo funciona."
  }
 };
 for(const lg of ["pt","en","es"]){
@@ -3651,6 +3655,8 @@ for(const lg of ["pt","en","es"]){
   const ico = k=>(typeof ICON!=="undefined" && ICON[k]) ? ICON[k]+" " : "";
   Object.assign(I18N[lg], UI[lg]);
   I18N[lg].btnReset = ico("refresh") + UI[lg].btnReset;
+  I18N[lg].btnDemo = ico("play") + ({pt:"Ver dados de exemplo",en:"See sample data",es:"Ver datos de ejemplo"})[lg];
+  I18N[lg].btnDemoHide = ico("x") + ({pt:"Ocultar exemplo",en:"Hide sample data",es:"Ocultar ejemplo"})[lg];
 }
 /* Instruções: o primeiro passo passou a ser escolher a ferramenta */
 const MAN1 = {
@@ -3756,6 +3762,19 @@ window.applyLang = function(lang){
   return r;
 };
 window.addEventListener("load", ()=>{ advSum(); });
+/* ---- sem dados: Executar desativado e uma dica; o exemplo só aparece se o pedirem ---- */
+function syncEmpty(){
+  const vazio = !(typeof FILES!=="undefined" && FILES.length);
+  const run = $("run"), hint = $("empty-hint");
+  if(run){ run.disabled = vazio; }
+  if(hint) hint.classList.toggle("hidden", !vazio);
+}
+if(typeof window.syncDemoBtn === "function"){
+  const _sd = window.syncDemoBtn;
+  window.syncDemoBtn = function(){ const r = _sd.apply(this, arguments); try{ syncEmpty(); }catch(e){} return r; };
+}
+window.addEventListener("load", ()=>{ syncEmpty(); });
+
 })();
 
 </script>
