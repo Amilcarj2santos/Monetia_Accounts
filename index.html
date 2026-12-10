@@ -120,7 +120,9 @@ window.__hideBoot=function(){ if(window.__bootDone) return; window.__bootDone=1;
     padding:10px max(20px,calc((100vw - 1080px)/2));background:color-mix(in srgb,var(--bg) 82%,transparent);
     -webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);
     border-bottom:1px solid var(--line)}
-  .brand{display:flex;align-items:center;gap:10px;line-height:1;min-width:0}
+  .brand{display:flex;align-items:center;gap:10px;line-height:1;min-width:0;text-decoration:none;color:inherit}
+  .homebtn{height:34px;padding:0 11px;border-radius:10px;display:inline-flex;align-items:center;gap:7px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;margin-right:4px}
+  .homebtn:hover{background:var(--chip);color:var(--ink)}
   .logo-img{width:34px;height:34px;display:block;border-radius:9px}
   .logo-txt{font-family:var(--f-head);font-size:16px;font-weight:600;letter-spacing:-.2px;color:var(--ink)}
   .logo-sub{font-size:12px;color:var(--muted);margin-top:3px}
@@ -439,6 +441,8 @@ window.__hideBoot=function(){ if(window.__bootDone) return; window.__bootDone=1;
     .lang{padding:5px 7px;font-size:11.5px}
     #btn-instr{width:34px;padding:0;justify-content:center;border-color:transparent;background:transparent;color:var(--muted)}
     #btn-instr span.lbl{display:none}
+    .homebtn{width:34px;padding:0;justify-content:center;margin:0}
+    .homebtn .lbl{display:none}
     .wrap{padding:22px 14px 40px}
     .hero{margin-bottom:18px;gap:14px}
     .hero h1{font-size:26px}
@@ -491,8 +495,9 @@ window.__hideBoot=function(){ if(window.__bootDone) return; window.__bootDone=1;
 </head>
 <body>
 <div class="topbar">
-  <div class="brand"><img class="logo-img" alt="Monetia Accounts" src="data:image/png;base64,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" style="height:40px"><div><div class="logo-txt">Monetia</div><div class="logo-sub">Accounts</div></div></div>
+  <a class="brand" href="https://amilcarj2santos.github.io/Monetia-Amigos/" data-i18n-title="uiHomeT"><img class="logo-img" alt="Monetia Accounts" src="data:image/png;base64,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" style="height:40px"><div><div class="logo-txt">Monetia</div><div class="logo-sub">Accounts</div></div></a>
   <div class="topbar-actions">
+    <a id="btn-home" class="homebtn" href="https://amilcarj2santos.github.io/Monetia-Amigos/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span class="lbl" data-i18n="uiHome">Página inicial</span></a>
     <div class="langs" id="langs" role="group" aria-label="Idioma">
       <button class="lang active" data-lang="pt">PT</button>
       <button class="lang" data-lang="en">EN</button>
@@ -1853,11 +1858,23 @@ async function descargar(){
   bootMsg(t("genExcel"));
   await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,60)));
   try{
+  /* ---- Excel conciliado, com o mesmo cuidado gráfico do Excel das faturas QR:
+     cabeçalho escuro, colunas da app destacadas, painel fixo, filtros, formatos
+     de moeda e data, larguras ajustadas, linhas soltas e saldo em aberto a cor
+     (formatação condicional: rápido mesmo com dezenas de milhares de linhas). ---- */
   const IDX_NAME=plain("outIndex");
   const addIdx=document.getElementById("opt-index").checked;
   const sortMode=(document.getElementById("sort")||{value:"orig"}).value;
+  const C={ navy:"FF1F3A5F", teal:"FF0E6E6E", ink:"FF1A2430", muted:"FF6B7280", line:"FFD6DCE4",
+            soft:"FFF3F5F8", okBg:"FFE9F5EE", okInk:"FF1D7F4A", noBg:"FFFCEDE4", noInk:"FFB8461B",
+            saldoBg:"FFFFF4D6", saldoInk:"FF8A5A00", link:"FF1F6FE0" };
+  const FONT={name:"Calibri",size:10,color:{argb:C.ink}};
+  const MONEY_FMT='#,##0.00;-#,##0.00';
+  const thin={style:"thin",color:{argb:C.line}};
+  const MONEYNAMES=new Set(["DEBCRED","DEBECRED","DEBITOCREDITO","DEBITO","CREDITO","SALDO","VALOR","IMPORTE","MONTANTE","AMOUNT","DEBIT","CREDIT","BALANCE"]);
+  const colLetter=n=>{ let s=""; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; };
+  const esc2=s=>String(s).replace(/"/g,'""');
 
-  // nome de folha válido para Excel (<=31, sem \ / * ? : [ ] nem aspas)
   const limpiar=s=>String(s||"Folha").replace(/[\\\/\*\?\:\[\]'"]/g,"-").trim().substring(0,31)||"Folha";
   const usados=new Set([IDX_NAME.toLowerCase()]);
   let lista=FILES.map(E=>{
@@ -1870,35 +1887,33 @@ async function descargar(){
   if(sortMode==="desc") lista.sort((a,b)=>b.nome.localeCompare(a.nome,"pt",{numeric:true}));
 
   const wb2=new ExcelJS.Workbook();
-  const FONT={name:"Calibri",size:10};
-  const FONT_H={name:"Calibri",size:10,bold:true};
-  const LINK={name:"Calibri",size:10,bold:true,color:{argb:"FF1F6FE0"},underline:true};
-
-  // A folha Índice fica em PRIMEIRO lugar
+  wb2.creator="Monetia Accounts"; wb2.created=new Date();
   let wsIdx=null;
-  if(addIdx) wsIdx=wb2.addWorksheet(IDX_NAME,{views:[{showGridLines:false}]});
+  if(addIdx) wsIdx=wb2.addWorksheet(IDX_NAME,{views:[{showGridLines:false}],properties:{tabColor:{argb:C.navy}},
+    pageSetup:{orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,paperSize:9}});
+
+  const T_TRUE=plain("outTrue"), T_FALSE=plain("outFalse"), T_SALDO=plain("outSaldo");
 
   for(const it of lista){
     const {aoa,headerRow,headers,resultado}=it.E;
     const out=aoa.map(r=>r?r.slice():[]);
-    const cc=headers.length, ci=headers.length+1;
+    const nOrig=headers.length;
+    const cc=nOrig, ci=nOrig+1;
     if(resultado){
       out[headerRow]=out[headerRow]||[];
       out[headerRow][cc]=plain("outConc"); out[headerRow][ci]=plain("outInfo");
       for(let r=headerRow+1;r<out.length;r++){
         const a=resultado.asign.get(r); if(!a) continue;
-        out[r][cc]=a.conc?plain("outTrue"):plain("outFalse");   // texto no idioma da app
+        out[r][cc]=a.conc?T_TRUE:T_FALSE;
         out[r][ci]=refTxt(a);
       }
     }
-    // com Índice: insere 2 linhas no topo (A1 = ligação de volta ao índice)
     const off=addIdx?2:0;
     if(addIdx) out.unshift([],[]);
+    const ws2=wb2.addWorksheet(it.nome,{views:[{showGridLines:false}],
+      pageSetup:{orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,paperSize:9}});
 
-    const ws2=wb2.addWorksheet(it.nome,{views:[{showGridLines:false}]});
-    // escrita em bloco (addRows) e formato por COLUNA: bastante mais rápido
-    // do que percorrer célula a célula em ficheiros grandes
-    let maxCol=0; const colsData=new Set();
+    let maxCol=0; const isDate=new Set(), nums={}, decs={};
     const matriz=out.map(rowArr=>{
       const r=rowArr||[];
       if(r.length>maxCol) maxCol=r.length;
@@ -1906,39 +1921,140 @@ async function descargar(){
       for(let i=0;i<r.length;i++){
         const v=r[i];
         o[i]=(v===undefined?null:v);
-        if(v instanceof Date) colsData.add(i+1);
+        if(v instanceof Date) isDate.add(i+1);
+        else if(typeof v==="number"){ nums[i]=(nums[i]||0)+1; if(!Number.isInteger(v)) decs[i]=(decs[i]||0)+1; }
       }
       return o;
     });
+    if(resultado) maxCol=Math.max(maxCol,ci+1);
     ws2.addRows(matriz);
-    for(let c=1;c<=maxCol;c++) ws2.getColumn(c).font=FONT;
-    colsData.forEach(c=>{ ws2.getColumn(c).numFmt="dd-mm-yyyy"; });
-    ws2.getRow(headerRow+off+1).font=FONT_H;
+    const hdrRowNo=headerRow+off+1;
+    const lastRow=out.length;
+
+    // larguras: pelo texto mais comprido (amostra das primeiras 600 linhas)
+    const sampleEnd=Math.min(out.length, hdrRowNo+600);
+    for(let c=1;c<=maxCol;c++){
+      let w=String((out[hdrRowNo-1]||[])[c-1]==null?"":(out[hdrRowNo-1]||[])[c-1]).length+2;
+      for(let r=hdrRowNo;r<sampleEnd;r++){
+        const v=(out[r]||[])[c-1]; if(v==null) continue;
+        let L = v instanceof Date ? 10 : typeof v==="number" ? (Math.abs(v)>=1000? String(Math.round(v)).length+4 : String(v).length+1) : String(v).length;
+        if(L>w) w=L;
+      }
+      const col=ws2.getColumn(c);
+      col.width=Math.max(9,Math.min(46,w+2));
+      col.font=FONT;
+      const hn=normHeader(headers[c-1]);
+      if(isDate.has(c)){ col.numFmt="dd-mm-yyyy"; col.alignment={horizontal:"center"}; }
+      else if(c<=nOrig && (MONEYNAMES.has(hn) || (decs[c-1]||0)>0)) col.numFmt=MONEY_FMT;
+    }
+    if(resultado){
+      ws2.getColumn(cc+1).width=15; ws2.getColumn(cc+1).alignment={horizontal:"center"};
+      ws2.getColumn(ci+1).width=Math.max(26,ws2.getColumn(ci+1).width||0);
+    }
+
+    // linhas antes do cabeçalho (títulos do programa de origem): cinzento discreto
+    for(let r=off+1;r<hdrRowNo;r++){ const row=ws2.getRow(r); row.font={name:"Calibri",size:10,italic:true,color:{argb:C.muted}}; }
+
+    // cabeçalho
+    const hr=ws2.getRow(hdrRowNo);
+    hr.height=30;
+    for(let c=1;c<=maxCol;c++){
+      const cell=hr.getCell(c);
+      const app = resultado && (c===cc+1 || c===ci+1);
+      cell.font={name:"Calibri",size:10,bold:true,color:{argb:"FFFFFFFF"}};
+      cell.fill={type:"pattern",pattern:"solid",fgColor:{argb: app?C.teal:C.navy}};
+      cell.alignment={vertical:"middle",horizontal:"center",wrapText:true};
+      cell.border={top:thin,left:thin,bottom:thin,right:thin};
+    }
+    if(lastRow>hdrRowNo){
+      ws2.autoFilter={from:{row:hdrRowNo,column:1},to:{row:lastRow,column:maxCol}};
+      ws2.views=[{state:"frozen",xSplit:0,ySplit:hdrRowNo,showGridLines:false,activeCell:colLetter(1)+(hdrRowNo+1)}];
+      const first=hdrRowNo+1, ref=`A${first}:${colLetter(maxCol)}${lastRow}`;
+      const rules=[];
+      // linhas separadas por um traço fino (todas as linhas de dados)
+      rules.push({type:"expression",priority:9,formulae:["TRUE"],style:{border:{bottom:{style:"thin",color:{argb:"FFE7EAEF"}}}}});
+      if(resultado){
+        const S=colLetter(cc+1), I=colLetter(ci+1);
+        rules.unshift(
+          {type:"expression",priority:1,formulae:[`$${I}${first}="${esc2(T_SALDO)}"`],style:{fill:{type:"pattern",pattern:"solid",bgColor:{argb:C.saldoBg}}}},
+          {type:"expression",priority:2,formulae:[`$${S}${first}="${esc2(T_FALSE)}"`],style:{fill:{type:"pattern",pattern:"solid",bgColor:{argb:C.noBg}}}}
+        );
+        ws2.addConditionalFormatting({ref:`${S}${first}:${S}${lastRow}`,rules:[
+          {type:"expression",priority:3,formulae:[`$${S}${first}="${esc2(T_TRUE)}"`],style:{font:{bold:true,color:{argb:C.okInk}}}},
+          {type:"expression",priority:4,formulae:[`$${S}${first}="${esc2(T_FALSE)}"`],style:{font:{bold:true,color:{argb:C.noInk}}}}
+        ]});
+        ws2.addConditionalFormatting({ref:`${I}${first}:${I}${lastRow}`,rules:[
+          {type:"expression",priority:5,formulae:[`$${I}${first}="${esc2(T_SALDO)}"`],style:{font:{bold:true,color:{argb:C.saldoInk}}}}
+        ]});
+      }
+      ws2.addConditionalFormatting({ref,rules});
+    }
     if(addIdx){
       const c=ws2.getCell("A1");
-      c.value={formula:`HYPERLINK("#'${IDX_NAME}'!A1","${IDX_NAME}")`,result:IDX_NAME};
-      c.font=LINK;
+      c.value={formula:`HYPERLINK("#'${IDX_NAME}'!A1","← ${IDX_NAME}")`,result:"← "+IDX_NAME};
+      c.font={name:"Calibri",size:10,bold:true,color:{argb:C.link},underline:true};
     }
-    if(resultado){ ws2.getColumn(cc+1).width=13; ws2.getColumn(ci+1).width=26; }
+    if(resultado){
+      const R=resultado.resumen;
+      ws2.properties.tabColor={argb: R.no? "FFE8A33D" : "FF1D7F4A"};
+    }
   }
 
-  // preencher o Índice com ligações para cada folha (célula A1 de cada uma)
+  // ---- Índice: resumo de todas as folhas, com ligações ----
   if(wsIdx){
-    wsIdx.getColumn(1).width=42; wsIdx.getColumn(2).width=13;
-    wsIdx.getColumn(3).width=13; wsIdx.getColumn(4).width=13; wsIdx.getColumn(5).width=18;
-    const head=[plain("outIdxSheet"),plain("mTotal"),plain("mOk"),plain("mNo"),plain("mSaldo")];
-    head.forEach((t2,i)=>{ const c=wsIdx.getCell(1,i+1); c.value=t2; c.font=FONT_H; });
-    lista.forEach((it,i)=>{
-      const r=i+2;
-      const c=wsIdx.getCell(r,1);
-      c.value={formula:`HYPERLINK("#'${it.nome}'!A1","${it.nome}")`,result:it.nome};
-      c.font=LINK;
-      const R=it.E.resultado?it.E.resultado.resumen:null;
-      [R?R.total:"",R?R.ok:"",R?R.no:"",R?R.saldo/100:""].forEach((v,j)=>{
-        const cx=wsIdx.getCell(r,j+2); cx.value=v; cx.font=FONT;
-        if(j===3&&R) cx.numFmt='#,##0.00';
-      });
+    const L=k=>plain(k);
+    const FILE1={pt:"FICHEIRO",en:"FILE",es:"FICHERO"}[LANG]||"FICHEIRO";
+    const head=[L("outIdxSheet"),FILE1,L("mTotal"),L("mOk"),L("mNo"),"%",L("mSaldo")];
+    const widths=[34,34,13,14,12,9,20];
+    widths.forEach((w,i)=>wsIdx.getColumn(i+1).width=w);
+    wsIdx.getCell("A1").value="Monetia Accounts";
+    wsIdx.getCell("A1").font={name:"Calibri",size:16,bold:true,color:{argb:C.ink}};
+    const nF=new Set(FILES.map(e=>e.filename)).size;
+    const d=new Date(), p2=n=>String(n).padStart(2,"0");
+    wsIdx.getCell("A2").value=`${p2(d.getDate())}-${p2(d.getMonth()+1)}-${d.getFullYear()}  ·  ${L("runFiles")}: ${nF}  ·  ${L("runSheets")}: ${lista.length}`;
+    wsIdx.getCell("A2").font={name:"Calibri",size:10,color:{argb:C.muted}};
+    const HR=4;
+    head.forEach((t2,i)=>{
+      const c=wsIdx.getCell(HR,i+1); c.value=String(t2).toUpperCase();
+      c.font={name:"Calibri",size:10,bold:true,color:{argb:"FFFFFFFF"}};
+      c.fill={type:"pattern",pattern:"solid",fgColor:{argb:C.navy}};
+      c.alignment={vertical:"middle",horizontal:i<2?"left":"center",wrapText:true};
+      c.border={top:thin,left:thin,bottom:thin,right:thin};
     });
+    wsIdx.getRow(HR).height=26;
+    let tT=0,tO=0,tN=0,tS=0,algum=false;
+    lista.forEach((it,i)=>{
+      const r=HR+1+i;
+      const R=it.E.resultado?it.E.resultado.resumen:null;
+      const vals=[null,it.E.filename||"",R?R.total:null,R?R.ok:null,R?R.no:null,R&&R.total?R.ok/R.total:null,R?R.saldo/100:null];
+      vals.forEach((v,j)=>{
+        const c=wsIdx.getCell(r,j+1);
+        if(j===0){ c.value={formula:`HYPERLINK("#'${it.nome}'!A1","${esc2(it.nome)}")`,result:it.nome};
+          c.font={name:"Calibri",size:10,bold:true,color:{argb:C.link},underline:true}; }
+        else { c.value=v; c.font=FONT; }
+        if(j>=2) c.alignment={horizontal:"right"};
+        if(j===5) c.numFmt="0.0%";
+        if(j===6) c.numFmt=MONEY_FMT;
+        if(j===3&&R) c.font={...FONT,color:{argb:C.okInk},bold:true};
+        if(j===4&&R&&R.no) c.font={...FONT,color:{argb:C.noInk},bold:true};
+        c.border={bottom:{style:"thin",color:{argb:"FFE7EAEF"}}};
+        if(i%2===1) c.fill={type:"pattern",pattern:"solid",fgColor:{argb:C.soft}};
+      });
+      if(R){ algum=true; tT+=R.total; tO+=R.ok; tN+=R.no; tS+=R.saldo; }
+    });
+    if(algum){
+      const r=HR+1+lista.length;
+      const tv=["TOTAL","",tT,tO,tN,tT?tO/tT:null,tS/100];
+      tv.forEach((v,j)=>{
+        const c=wsIdx.getCell(r,j+1); c.value=v;
+        c.font={name:"Calibri",size:10,bold:true,color:{argb:C.ink}};
+        c.border={top:{style:"medium",color:{argb:C.navy}}};
+        if(j>=2) c.alignment={horizontal:"right"};
+        if(j===5) c.numFmt="0.0%";
+        if(j===6) c.numFmt=MONEY_FMT;
+      });
+    }
+    wsIdx.views=[{state:"frozen",ySplit:HR,showGridLines:false}];
   }
 
   const buf=await wb2.xlsx.writeBuffer();
@@ -3467,7 +3583,7 @@ window.qrFromMainDrop = function(files){
 "use strict";
 const UI = {
  pt:{
-  uiHelp:"Instruções",
+  uiHelp:"Instruções", uiHome:"Página inicial", uiHomeT:"Voltar à página principal da Monetia",
   uiLead:"Encontra as linhas que se anulam — fatura e pagamento, notas de crédito, um pagamento que salda várias faturas — e mostra o que fica em aberto.",
   uiPrivacy:"Os ficheiros nunca saem do teu computador",
   uiS1:"O que queres fazer?",
@@ -3488,7 +3604,7 @@ const UI = {
   btnReset:"Começar de novo"
  },
  en:{
-  uiHelp:"Instructions",
+  uiHelp:"Instructions", uiHome:"Home", uiHomeT:"Back to the Monetia home page",
   uiLead:"Finds the lines that cancel each other out — invoice and payment, credit notes, one payment covering several invoices — and shows what is still open.",
   uiPrivacy:"Your files never leave your computer",
   uiS1:"What do you want to do?",
@@ -3509,7 +3625,7 @@ const UI = {
   btnReset:"Start over"
  },
  es:{
-  uiHelp:"Instrucciones",
+  uiHelp:"Instrucciones", uiHome:"Página principal", uiHomeT:"Volver a la página principal de Monetia",
   uiLead:"Encuentra las líneas que se anulan entre sí — factura y pago, notas de crédito, un pago que salda varias facturas — y muestra lo que queda abierto.",
   uiPrivacy:"Los ficheros nunca salen de tu ordenador",
   uiS1:"¿Qué quieres hacer?",
@@ -3634,6 +3750,8 @@ window.applyLang = function(lang){
     if(typeof sincronizarAccao==="function") sincronizarAccao();
   }
   document.querySelectorAll("#langs .lang").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===lang ? "true" : "false"));
+  document.querySelectorAll('[data-i18n-title]').forEach(e=>{ e.title = plain(e.dataset.i18nTitle); e.setAttribute('aria-label', e.title); });
+  const hb=document.getElementById('btn-home'); if(hb) hb.title=plain('uiHomeT');
   advSum(); try{ extras(); }catch(e){}
   return r;
 };
