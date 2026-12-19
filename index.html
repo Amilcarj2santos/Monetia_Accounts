@@ -415,6 +415,11 @@ window.__hideBoot=function(){ if(window.__bootDone) return; window.__bootDone=1;
   #qr-tbl td.n:hover{color:var(--ink)}
   #qr-tbl tr.dup td{background:var(--no-bg)}
   #qr-tbl tr.dup td.n{box-shadow:inset 3px 0 0 var(--no-ink)}
+  #qr-tbl tr.oth td{background:color-mix(in srgb,#E8A317 16%,var(--card))}
+  #qr-tbl tr.oth td.n{box-shadow:inset 3px 0 0 #C98A00}
+  #qr-tbl td.by{white-space:nowrap;font-weight:600}
+  #qr-tbl tr.oth td.bn{font-weight:700;color:#B27A00;white-space:nowrap}
+  #qr-tbl tr.oth td.bn::before{content:"\26A0\00A0"}
   #qr-tbl tr.off td:not(.n){opacity:.38;text-decoration:line-through}
   #qr-tbl td.money{text-align:right}
   #qr-tbl thead th{white-space:nowrap;font-weight:600;border-right:1px solid rgba(0,0,0,.06)}
@@ -855,7 +860,7 @@ const I18N={
 <li><b>Limpar o histórico e a cache</b> apaga a cópia guardada da <b>página</b> — nunca os teus dados, porque esses nunca chegaram a ser guardados em lado nenhum.</li>
 <li><b>Ligação segura (HTTPS)</b> entre o navegador e o site, usada apenas para carregar a própria aplicação.</li>
 </ul>
-<p class="muted">Nota técnica: as bibliotecas que a app usa (SheetJS, ExcelJS, pdf.js, jsQR e JSZip) estão guardadas dentro da própria app, na pasta <span class="mono">vendor/</span>. A app não vai buscar nada a outros sites.</p>
+<p class="muted">Nota técnica: as bibliotecas que a app usa (SheetJS, ExcelJS, pdf.js, ZXing, jsQR e JSZip) estão guardadas dentro da própria app, na pasta <span class="mono">vendor/</span>. A app não vai buscar nada a outros sites.</p>
 </div>`,
   modalOk:"Percebi",
   detected:"Colunas detetadas — importes: {v} · data: {f} · cabeçalho na linha {r}",
@@ -999,7 +1004,7 @@ const I18N={
 <li><b>Clearing history and cache</b> removes the stored copy of the <b>page</b> — never your data, because your data was never stored anywhere.</li>
 <li><b>Secure connection (HTTPS)</b> between your browser and the site, used only to load the application itself.</li>
 </ul>
-<p class="muted">Technical note: the libraries the app uses (SheetJS, ExcelJS, pdf.js, jsQR and JSZip) are stored inside the app itself, in the <span class="mono">vendor/</span> folder. The app does not fetch anything from other sites.</p>
+<p class="muted">Technical note: the libraries the app uses (SheetJS, ExcelJS, pdf.js, ZXing, jsQR and JSZip) are stored inside the app itself, in the <span class="mono">vendor/</span> folder. The app does not fetch anything from other sites.</p>
 </div>`,
   modalOk:"Got it",
   detected:"Detected columns — amounts: {v} · date: {f} · header on row {r}",
@@ -1143,7 +1148,7 @@ const I18N={
 <li><b>Borrar el historial y la caché</b> elimina la copia guardada de la <b>página</b> — nunca tus datos, porque esos nunca llegaron a guardarse en ningún sitio.</li>
 <li><b>Conexión segura (HTTPS)</b> entre tu navegador y el sitio, usada solo para cargar la propia aplicación.</li>
 </ul>
-<p class="muted">Nota técnica: las librerías que usa la app (SheetJS, ExcelJS, pdf.js, jsQR y JSZip) están guardadas dentro de la propia app, en la carpeta <span class="mono">vendor/</span>. La app no va a buscar nada a otros sitios.</p>
+<p class="muted">Nota técnica: las librerías que usa la app (SheetJS, ExcelJS, pdf.js, ZXing, jsQR y JSZip) están guardadas dentro de la propia app, en la carpeta <span class="mono">vendor/</span>. La app no va a buscar nada a otros sitios.</p>
 </div>`,
   modalOk:"Entendido",
   detected:"Columnas detectadas — importes: {v} · fecha: {f} · cabecera en la fila {r}",
@@ -2725,7 +2730,7 @@ qrSum:"<b>{n} fatura(s) lida(s)</b> em {f} ficheiro(s) · {d} duplicada(s) · {u
 qrHint:"Podes escrever nas células para corrigir, e clicar no número de uma linha para a deixar de fora. As linhas a vermelho são faturas repetidas: ficam assinaladas na coluna «Duplicada de». Os valores de cada região aparecem na sua banda (Continente, Madeira, Açores), seja qual for a ordem em que vêm no QR.",
 qrNoLib:"<b>Falta o leitor de códigos QR.</b> O ficheiro <span class=\"mono\">vendor/jsQR.js</span> não está no site. Sem ele não consigo ler códigos QR neste navegador, e não vou buscá-lo à internet.",
 qrNone:"<b>Não li nenhum código QR de fatura.</b> Vê os motivos em baixo.",
-qrUnT:"Ficheiros com aviso", qrColFile:"Ficheiro", qrColPage:"Página", qrColDup:"Duplicada", qrColWhy:"Motivo",
+qrUnT:"Ficheiros com aviso", qrColFile:"Ficheiro", qrColPage:"Página", qrColDup:"Duplicada", qrColBuyer:"Outro adquirente", qrBuyerOf:"Atenção — NIF {b}; nas outras faturas é {m}", qrSumB:" <b>Atenção: {b} com NIF de adquirente diferente</b> (pode não ser deste cliente).", qrColWhy:"Motivo",
 qrDupOf:"Sim — igual à linha {n} ({f})",
 qrR0:"Sem código QR legível. A fatura pode ser anterior a 2022, estrangeira, ou a digitalização está pouco nítida.",
 qrR1:"Tem um código QR, mas não é o código fiscal de uma fatura portuguesa.",
@@ -2734,7 +2739,7 @@ qrR3:"Formato de imagem que este navegador não sabe abrir. Converte para PDF, J
 qrR4:"Páginas sem código QR: {p}. Se forem a continuação de uma fatura, está tudo bem.",
 qrSheet:"Faturas", qrSheetUn:"Avisos",
 qrColNew:"Novo nome do ficheiro", qrZip:"Ficheiros renomeados (ZIP)",
-qrHint2:"A coluna «Novo nome do ficheiro» propõe o novo nome de cada ficheiro: NIF do emitente - mês.ano - tipo - últimos 5 caracteres do n.º do documento - total. Acompanha o que corrigires nas células.",
+qrHint2:"A coluna «Novo nome do ficheiro» propõe o novo nome de cada ficheiro: NIF do emitente - mês.ano - tipo - últimos 5 caracteres do n.º do documento - total. Acompanha o que corrigires nas células. As linhas a amarelo têm um NIF de adquirente diferente do das outras faturas: confirma se são deste cliente.",
 qrZipWork:"A preparar o ZIP…", qrZipOk:"ZIP com {n} ficheiro(s): {s} com aviso no nome (QR ilegível, várias faturas ou dados em falta) e os restantes já com o nome novo.",
 qrPfxBad:"QR ILEGÍVEL", qrPfxMulti:"VÁRIAS FATURAS", qrPfxInc:"DADOS INCOMPLETOS",
 qrSrc:"Tens documentos abertos na grelha. De onde queres ler as faturas?",
@@ -2759,7 +2764,7 @@ qrSum:"<b>{n} invoice(s) read</b> from {f} file(s) · {d} duplicate(s) · {u} fi
 qrHint:"Type in the cells to fix anything, and click a row number to leave that row out. Rows in red are repeated invoices: they are flagged in the “Duplicate of” column. Each region's amounts appear under its own band (Mainland, Madeira, Azores), whatever order they come in inside the QR.",
 qrNoLib:"<b>The QR reader is missing.</b> The file <span class=\"mono\">vendor/jsQR.js</span> is not on the site. Without it I cannot read QR codes in this browser, and I will not fetch it from the internet.",
 qrNone:"<b>I read no invoice QR code.</b> See the reasons below.",
-qrUnT:"Files with a notice", qrColFile:"File", qrColPage:"Page", qrColDup:"Duplicate", qrColWhy:"Reason",
+qrUnT:"Files with a notice", qrColFile:"File", qrColPage:"Page", qrColDup:"Duplicate", qrColBuyer:"Other buyer", qrBuyerOf:"Warning — tax number {b}; the other invoices have {m}", qrSumB:" <b>Warning: {b} with a different buyer tax number</b> (may not belong to this client).", qrColWhy:"Reason",
 qrDupOf:"Yes — same as row {n} ({f})",
 qrR0:"No readable QR code. The invoice may predate 2022, be foreign, or the scan is not sharp enough.",
 qrR1:"It has a QR code, but not the tax code of a Portuguese invoice.",
@@ -2768,7 +2773,7 @@ qrR3:"An image format this browser cannot open. Convert it to PDF, JPG or PNG.",
 qrR4:"Pages with no QR code: {p}. If they are the continuation of an invoice, all is well.",
 qrSheet:"Invoices", qrSheetUn:"Notices",
 qrColNew:"New file name", qrZip:"Renamed files (ZIP)",
-qrHint2:"The last column proposes a new name for each file: issuer tax number - month.year - type - last 5 characters of the document number - total. It follows whatever you correct in the cells.",
+qrHint2:"The last column proposes a new name for each file: issuer tax number - month.year - type - last 5 characters of the document number - total. It follows whatever you correct in the cells. Rows in yellow have a buyer tax number different from the other invoices: check they belong to this client.",
 qrZipWork:"Preparing the ZIP…", qrZipOk:"ZIP with {n} file(s): {s} flagged in the name (QR unreadable, several invoices or missing data), the rest already with the new name.",
 qrPfxBad:"QR UNREADABLE", qrPfxMulti:"SEVERAL INVOICES", qrPfxInc:"INCOMPLETE DATA",
 qrSrc:"You have documents open in the grid. Where should the invoices be read from?",
@@ -2793,7 +2798,7 @@ qrSum:"<b>{n} factura(s) leída(s)</b> en {f} fichero(s) · {d} duplicada(s) · 
 qrHint:"Puedes escribir en las celdas para corregir, y hacer clic en el número de una fila para dejarla fuera. Las filas en rojo son facturas repetidas: quedan señaladas en la columna «Duplicada de». Los importes de cada región aparecen en su banda (Continente, Madeira, Azores), sea cual sea el orden en que vienen en el QR.",
 qrNoLib:"<b>Falta el lector de códigos QR.</b> El fichero <span class=\"mono\">vendor/jsQR.js</span> no está en el sitio. Sin él no puedo leer códigos QR en este navegador, y no voy a ir a buscarlo a internet.",
 qrNone:"<b>No leí ningún código QR de factura.</b> Mira los motivos abajo.",
-qrUnT:"Ficheros con aviso", qrColFile:"Fichero", qrColPage:"Página", qrColDup:"Duplicada", qrColWhy:"Motivo",
+qrUnT:"Ficheros con aviso", qrColFile:"Fichero", qrColPage:"Página", qrColDup:"Duplicada", qrColBuyer:"Otro adquirente", qrBuyerOf:"Atención — NIF {b}; en las demás facturas es {m}", qrSumB:" <b>Atención: {b} con NIF de adquirente distinto</b> (puede no ser de este cliente).", qrColWhy:"Motivo",
 qrDupOf:"Sí — igual a la fila {n} ({f})",
 qrR0:"Sin código QR legible. La factura puede ser anterior a 2022, extranjera, o el escaneo está poco nítido.",
 qrR1:"Tiene un código QR, pero no es el código fiscal de una factura portuguesa.",
@@ -2802,7 +2807,7 @@ qrR3:"Formato de imagen que este navegador no sabe abrir. Conviértelo a PDF, JP
 qrR4:"Páginas sin código QR: {p}. Si son la continuación de una factura, está todo bien.",
 qrSheet:"Facturas", qrSheetUn:"Avisos",
 qrColNew:"Nuevo nombre del fichero", qrZip:"Ficheros renombrados (ZIP)",
-qrHint2:"La última columna propone el nuevo nombre de cada fichero: NIF del emisor - mes.año - tipo - últimos 5 caracteres del n.º del documento - total. Sigue lo que corrijas en las celdas.",
+qrHint2:"La última columna propone el nuevo nombre de cada fichero: NIF del emisor - mes.año - tipo - últimos 5 caracteres del n.º del documento - total. Sigue lo que corrijas en las celdas. Las filas en amarillo tienen un NIF de adquirente distinto al de las demás facturas: confirma si son de este cliente.",
 qrZipWork:"Preparando el ZIP…", qrZipOk:"ZIP con {n} fichero(s): {s} con aviso en el nombre (QR ilegible, varias facturas o datos que faltan) y el resto ya con el nombre nuevo.",
 qrPfxBad:"QR ILEGIBLE", qrPfxMulti:"VARIAS FACTURAS", qrPfxInc:"DATOS INCOMPLETOS",
 qrSrc:"Tienes documentos abiertos en la cuadrícula. ¿De dónde quieres leer las facturas?",
@@ -2834,7 +2839,7 @@ const MAN = {
 <li>Antes de descarregar vês a tabela: podes <b>corrigir qualquer célula</b> e clicar no número de uma linha para a <b>deixar de fora</b>. As faturas <b>repetidas</b> ficam a vermelho.</li>
 <li><b>Descarregar Excel</b> dá uma folha agrupada por espaço fiscal (Continente, Madeira e Açores), uma folha de Legenda e, se houver, uma folha de Avisos com os ficheiros que não se leram.</li>
 <li><b>Ficheiros renomeados (ZIP)</b> devolve as tuas faturas com um nome novo: NIF do emitente - mês.ano - tipo - últimos 5 caracteres do número - total.</li>
-<li>As bibliotecas que leem as faturas (pdf.js, jsQR e JSZip) estão dentro da própria app; não vêm da internet. As faturas são abertas <b>só no teu navegador</b>: nada é enviado.</li>
+<li>As bibliotecas que leem as faturas (pdf.js, ZXing, jsQR e JSZip) estão dentro da própria app; não vêm da internet. As faturas são abertas <b>só no teu navegador</b>: nada é enviado.</li>
 </ul>`,
  en:`<div class="mh">10 · Invoices (QR) → Excel</div>
 <p>In the <b>Invoices (QR) → Excel</b> card you can read many Portuguese invoices at once, as <b>PDF</b> or <b>image</b> (photo or scan), and get an Excel file with <b>one invoice per row</b>.</p>
@@ -2843,7 +2848,7 @@ const MAN = {
 <li>Before downloading you see the table: you can <b>fix any cell</b> and click a row number to <b>leave it out</b>. <b>Repeated</b> invoices are shown in red.</li>
 <li><b>Download Excel</b> gives a sheet grouped by tax region (Mainland, Madeira and Azores), a Key sheet and, if there are any, a Notices sheet with the files that could not be read.</li>
 <li><b>Renamed files (ZIP)</b> gives your invoices back with a new name: issuer tax number - month.year - type - last 5 characters of the number - total.</li>
-<li>The libraries that read the invoices (pdf.js, jsQR and JSZip) are inside the app itself; they do not come from the internet. The invoices are opened <b>only in your browser</b>: nothing is sent.</li>
+<li>The libraries that read the invoices (pdf.js, ZXing, jsQR and JSZip) are inside the app itself; they do not come from the internet. The invoices are opened <b>only in your browser</b>: nothing is sent.</li>
 </ul>`,
  es:`<div class="mh">10 · Facturas (QR) → Excel</div>
 <p>En la tarjeta <b>Facturas (QR) → Excel</b> puedes leer de una vez muchas facturas portuguesas, en <b>PDF</b> o en <b>imagen</b> (fotografía o escaneo), y recibir un Excel con <b>una factura por fila</b>.</p>
@@ -2852,7 +2857,7 @@ const MAN = {
 <li>Antes de descargar ves la tabla: puedes <b>corregir cualquier celda</b> y hacer clic en el número de una fila para <b>dejarla fuera</b>. Las facturas <b>repetidas</b> salen en rojo.</li>
 <li><b>Descargar Excel</b> da una hoja agrupada por espacio fiscal (Continente, Madeira y Azores), una hoja de Leyenda y, si los hay, una hoja de Avisos con los ficheros que no se pudieron leer.</li>
 <li><b>Ficheros renombrados (ZIP)</b> te devuelve las facturas con un nombre nuevo: NIF del emisor - mes.año - tipo - últimos 5 caracteres del número - total.</li>
-<li>Las librerías que leen las facturas (pdf.js, jsQR y JSZip) están dentro de la propia app; no vienen de internet. Las facturas se abren <b>solo en tu navegador</b>: no se envía nada.</li>
+<li>Las librerías que leen las facturas (pdf.js, ZXing, jsQR y JSZip) están dentro de la propia app; no vienen de internet. Las facturas se abren <b>solo en tu navegador</b>: no se envía nada.</li>
 </ul>`
 };
 for(const lg of ["pt","en","es"]){
@@ -2889,6 +2894,7 @@ function msg(html, kind){
 /* ---- bibliotecas: locais, na pasta vendor/ (nada vem da internet); só se carregam quando se usa a ferramenta ---- */
 const LIBS = {
   pdf:  { ok:()=>!!window.pdfjsLib, urls:["vendor/pdf.min.js"] },
+  zx:   { ok:()=>!!window.ZXingWASM, urls:["vendor/zxing-reader.js"] },
   jsqr: { ok:()=>!!window.jsQR, urls:["vendor/jsQR.js"] },
   zip:  { ok:()=>!!window.JSZip, urls:["vendor/jszip.min.js"] }
 };
@@ -2971,9 +2977,21 @@ function parseAtQr(txt){
   return o;
 }
 
-let QRNATIVE = null, QRINIT = false;
+/* ---- leitor de QR ----
+   1.º ZXing (C++ em WebAssembly, local em vendor/): lê digitalizações e fotografias que o
+       jsQR não consegue. 2.º, se o ZXing não arrancar neste navegador: detetor nativo e jsQR. */
+let QRNATIVE = null, QRINIT = false, QRZX = false;
 async function qrInit(){
   if(QRINIT) return; QRINIT = true;
+  try{
+    if(await need("zx")){
+      await window.ZXingWASM.prepareZXingModule({
+        overrides:{ locateFile:(p)=>"vendor/"+p }, fireImmediately:true });
+      QRZX = true;
+    }
+  }catch(e){ QRZX = false; }
+  if(QRZX) return;
+  await need("jsqr");
   try{
     if("BarcodeDetector" in window){
       const fm = await window.BarcodeDetector.getSupportedFormats();
@@ -2981,15 +2999,84 @@ async function qrInit(){
     }
   }catch(e){ QRNATIVE = null; }
 }
-async function qrDetect(cv){
-  const out = [];
+function qrCx(cv){ return cv.getContext("2d",{willReadFrequently:true}); }
+async function qrZx(im, bin){
+  try{
+    const r = await window.ZXingWASM.readBarcodes(im, { formats:["QRCode"], tryHarder:true, tryRotate:true,
+      tryInvert:false, tryDownscale:true, binarizer:bin||"LocalAverage", maxNumberOfSymbols:6 });
+    const out = []; for(const c of r) if(c && c.text) out.push(c.text);
+    return out;
+  }catch(e){ return []; }
+}
+/* tons de cinzento de um ImageData */
+function qrGray(im){
+  const d = im.data, n = im.width*im.height, g = new Uint8Array(n);
+  for(let i=0,j=0;i<n;i++,j+=4) g[i] = (d[j]*77 + d[j+1]*150 + d[j+2]*29) >> 8;
+  return g;
+}
+/* média numa janela quadrada de raio r (imagem integral) */
+function qrBoxMean(g, W, H, r){
+  const S = new Float64Array((W+1)*(H+1));
+  for(let y=0;y<H;y++){ let row = 0; const o = (y+1)*(W+1), p = y*(W+1), q = y*W;
+    for(let x=0;x<W;x++){ row += g[q+x]; S[o+x+1] = S[p+x+1] + row; } }
+  const out = new Uint8Array(W*H);
+  for(let y=0;y<H;y++){ const y0 = Math.max(0,y-r), y1 = Math.min(H,y+r+1);
+    for(let x=0;x<W;x++){ const x0 = Math.max(0,x-r), x1 = Math.min(W,x+r+1);
+      out[y*W+x] = (S[y1*(W+1)+x1] - S[y0*(W+1)+x1] - S[y1*(W+1)+x0] + S[y0*(W+1)+x0]) / ((y1-y0)*(x1-x0)); } }
+  return out;
+}
+function qrToIm(g, W, H){
+  const im = new ImageData(W, H), d = im.data;
+  for(let i=0,j=0;i<W*H;i++,j+=4){ d[j] = d[j+1] = d[j+2] = g[i]; d[j+3] = 255; }
+  return im;
+}
+/* preto e branco com limiar local: resolve sombras, papel térmico gasto e fotos com pouca luz */
+function qrAdaptive(g, W, H, win, soft, c){
+  c = c==null ? 8 : c;
+  const s = soft>0 ? qrBoxMean(g, W, H, soft) : g;
+  const m = qrBoxMean(s, W, H, win>>1);
+  const o = new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++) o[i] = s[i] < m[i]-c ? 0 : 255;
+  return o;
+}
+/* devolve todos os textos de QR encontrados nesta imagem; «fundo» liga as tentativas caras */
+async function qrDetect(cv, fundo){
+  const out = []; const add = l=>{ for(const x of l) if(out.indexOf(x)<0) out.push(x); };
+  const hasAt = ()=>out.some(x=>parseAtQr(x));
+  if(QRZX){
+    const W = cv.width, H = cv.height;
+    const im = qrCx(cv).getImageData(0,0,W,H);
+    add(await qrZx(im, "LocalAverage"));
+    if(hasAt()) return out;
+    const g = qrGray(im);
+    add(await qrZx(qrToIm(qrBoxMean(g, W, H, 1), W, H), "GlobalHistogram"));
+    if(hasAt() || !fundo) return out;
+    /* ampliar e limpar: 1x, 2x e 3x, enquanto a imagem não ficar grande de mais */
+    for(const k of [1,2,3]){
+      if(W*k*H*k > 22e6 || Math.max(W,H)*k > 9000) break;
+      let gg = g, w = W, h = H;
+      if(k>1){
+        const up = document.createElement("canvas"); up.width = W*k; up.height = H*k;
+        const ux = qrCx(up); ux.imageSmoothingEnabled = true; ux.imageSmoothingQuality = "high";
+        ux.drawImage(cv, 0, 0, up.width, up.height);
+        const ui = ux.getImageData(0,0,up.width,up.height);
+        w = up.width; h = up.height; gg = qrGray(ui); up.width = up.height = 0;
+        add(await qrZx(ui, "LocalAverage")); if(hasAt()) return out;
+      }
+      for(const win of [41,91]){
+        add(await qrZx(qrToIm(qrAdaptive(gg, w, h, win*k, k>1?k-1:1), w, h), "LocalAverage"));
+        if(hasAt()) return out;
+      }
+      await yield_();
+    }
+    return out;
+  }
   if(QRNATIVE){
     try{ const r = await QRNATIVE.detect(cv); for(const c of r) if(c.rawValue) out.push(c.rawValue); }catch(e){}
     if(out.length) return out;
   }
   if(window.jsQR){
-    const cx = cv.getContext("2d",{willReadFrequently:true});
-    const im = cx.getImageData(0,0,cv.width,cv.height);
+    const im = qrCx(cv).getImageData(0,0,cv.width,cv.height);
     const r = window.jsQR(im.data, im.width, im.height, {inversionAttempts:"dontInvert"});
     if(r){
       let d = r.data;
@@ -3001,22 +3088,22 @@ async function qrDetect(cv){
   }
   return out;
 }
-/* procura na imagem inteira; se «fundo», também em nove recortes sobrepostos,
-   que é o que apanha um QR pequeno numa página grande ou numa fotografia */
+/* procura na imagem inteira; se «fundo», insiste: com o ZXing amplia e limpa a imagem,
+   sem ele recorta em nove bocados sobrepostos */
 async function qrScan(cv, fundo){
   const at = []; let other = false;
   const add = list=>{ for(const x of list){ if(parseAtQr(x)){ if(at.indexOf(x)<0) at.push(x); } else other = true; } };
-  add(await qrDetect(cv));
-  if(at.length || !fundo) return { at:at, other:other };
+  add(await qrDetect(cv, fundo));
+  if(at.length || !fundo || QRZX) return { at:at, other:other };
   const W = cv.width, H = cv.height;
   const sw = Math.ceil(W*0.6), sh = Math.ceil(H*0.6);
   const k = Math.max(sw,sh) < 1600 ? 2 : 1;
   const tile = document.createElement("canvas"); tile.width = sw*k; tile.height = sh*k;
-  const tx = tile.getContext("2d",{willReadFrequently:true});
+  const tx = qrCx(tile);
   for(const fy of [0,0.2,0.4]) for(const fx of [0,0.2,0.4]){
     tx.fillStyle = "#fff"; tx.fillRect(0,0,tile.width,tile.height);
     tx.drawImage(cv, Math.round(W*fx), Math.round(H*fy), sw, sh, 0, 0, tile.width, tile.height);
-    add(await qrDetect(tile));
+    add(await qrDetect(tile, false));
     if(at.length){ tile.width = tile.height = 0; return { at:at, other:other }; }
   }
   tile.width = tile.height = 0;
@@ -3026,12 +3113,14 @@ async function qrPdfPage(page){
   const base = page.getViewport({scale:1});
   const md = Math.max(base.width, base.height);
   const res = { at:[], other:false };
-  const scales = [Math.min(2.5, 2600/md), Math.min(4.2, 3800/md)];
+  /* com o ZXing basta ~150 ppp à primeira; a segunda passagem (300 ppp) só se a primeira falhar */
+  const scales = QRZX ? [Math.min(2.1, 2200/md), Math.min(4.2, 3800/md)]
+                      : [Math.min(2.5, 2600/md), Math.min(4.2, 3800/md)];
   for(let s=0;s<scales.length;s++){
     const vp = page.getViewport({scale:scales[s]});
     const cv = document.createElement("canvas");
     cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
-    const cx = cv.getContext("2d",{willReadFrequently:true});
+    const cx = qrCx(cv);
     cx.fillStyle = "#fff"; cx.fillRect(0,0,cv.width,cv.height);
     await page.render({canvasContext:cx, viewport:vp}).promise;
     const q = await qrScan(cv, s===scales.length-1);
@@ -3069,6 +3158,15 @@ function qrKey(f){
   if(hh && hh!=="0") return String(f.A||"").trim()+"|H|"+hh;
   return String(f.A||"").trim()+"|G|"+String(f.G||"").trim()+"|"+String(f.F||"").trim();
 }
+/* adquirente: o NIF (campo B) mais frequente é o do cliente; as faturas com outro NIF ficam assinaladas */
+function qrMarkBuyer(list){
+  const cnt = new Map();
+  list.forEach(r=>{ const b = String(r.f.B||"").trim(); cnt.set(b, (cnt.get(b)||0)+1); });
+  let top = "", n = 0;
+  cnt.forEach((v,b)=>{ if(v>n){ n = v; top = b; } });
+  list.forEach(r=>{ const b = String(r.f.B||"").trim(); r.oth = (list.length>1 && n>1 && b!==top) ? top : ""; });
+}
+function qrBuyerTxt(r){ return r.oth ? tp("qrBuyerOf",{ b:String(r.f.B||"").trim()||"—", m:r.oth }) : ""; }
 function qrMarkDups(list){
   const first = new Map();
   list.forEach((r,i)=>{
@@ -3176,9 +3274,9 @@ async function qrRun(files){
   msg("");
   progOn(tp("qrLibs"));
   const needPdf = files.some(qrIsPdf);
-  const libsOk = (await need("jsqr")) && (!needPdf || await need("pdf"));
   await qrInit();
-  if(!libsOk && !QRNATIVE){ progOff(); msg(t("qrLibErr"),"err"); BUSY = false; return; }
+  const libsOk = (QRZX || QRNATIVE || !!window.jsQR) && (!needPdf || await need("pdf"));
+  if(!libsOk){ progOff(); msg(t("qrLibErr"),"err"); BUSY = false; return; }
   if(needPdf && !window.pdfjsLib){ progOff(); msg(t("qrLibErr"),"err"); BUSY = false; return; }
   const rows = [], un = [];
   for(let i=0;i<files.length;i++){
@@ -3203,7 +3301,7 @@ function qrPreviewCols(L, list){
   for(const g of qrRegions(list)) for(let i=1;i<=8;i++) add(g+':'+i,g,i===1?'code':'money',L.reg[i-1]);
   ['L','M','N','O','P'].forEach((k,i)=>add(k,'tot','money',L.tot[i]));
   ['Q','R'].forEach((k,i)=>add(k,'val','text',L.val[i]));
-  add('S','obs','text',L.obs[0]); add('page','obs','ro',L.obs[1]); add('dup','obs','ro',L.obs[2]); add('newname','obs','ro',L.obs[3]);
+  add('S','obs','text',L.obs[0]); add('page','obs','ro',L.obs[1]); add('dup','obs','ro',L.obs[2]); add('buyer','obs','ro',tp('qrColBuyer')); add('newname','obs','ro',L.obs[3]);
   return c;
 }
 function qrCellGet(r, cd, k, all){
@@ -3214,6 +3312,7 @@ function qrCellGet(r, cd, k, all){
     const o = (r.dup>=0 && k) ? k[r.dup] : null;
     return {val: o ? tp("qrDupOf",{n:(all ? all.indexOf(o) : r.dup)+1, f:o.file}) : '', editable:false};
   }
+  if(key==='buyer') return {val: qrBuyerTxt(r), editable:false};
   if(key==='newname') return {val: qrNewName(r.f)||'', editable:false};
   const mreg = key.match(QRREG);
   if(mreg){
@@ -3226,16 +3325,25 @@ function qrCellGet(r, cd, k, all){
 
 function qrHeads(){ return [tp("qrColFile")].concat(QRCODES.map(qrLabel), [tp("qrColPage"), tp("qrColDup"), tp("qrColNew")]); }
 
+function qrSumHtml(k){
+  const b = k.filter(r=>r.oth).length;
+  return t("qrSum",{ n:k.length, f:NFILES, d:k.filter(r=>r.dup>=0).length, u:UN.length }) + (b ? t("qrSumB",{ b:b }) : "");
+}
 let TRS = [];
 /* repetidas e resumo, sem refazer a tabela (para não perder o clique numa célula) */
 function marks(){
-  const k = kept(); qrMarkDups(k);
-  if(ROWS.length) $("qr-sum").innerHTML = t("qrSum",{ n:k.length, f:NFILES, d:k.filter(r=>r.dup>=0).length, u:UN.length });
+  const k = kept(); qrMarkDups(k); qrMarkBuyer(k);
+  if(ROWS.length) $("qr-sum").innerHTML = qrSumHtml(k);
   ROWS.forEach((r,i)=>{
     const tr = TRS[i]; if(!tr) return;
     const isOff = OFF.has(i);
     const dupe = !isOff && r.dup>=0;
-    tr.className = isOff ? "off" : (dupe ? "dup" : "");
+    const oth = !isOff && !!r.oth;
+    tr.className = isOff ? "off" : (dupe ? "dup" : (oth ? "oth" : ""));
+    const bc = tr.querySelector("td.by");
+    if(bc) bc.textContent = oth ? qrBuyerTxt(r) : "";
+    const bn = tr.querySelector("td.bn");
+    if(bn) bn.title = oth ? qrBuyerTxt(r) : "";
     const dc = tr.querySelector("td.dp");
     if(dc) dc.textContent = dupe ? tp("qrDupOf",{ n:ROWS.indexOf(k[r.dup])+1, f:k[r.dup].file }) : "";
   });
@@ -3252,7 +3360,8 @@ function draw(){
   const has = ROWS.length>0;
   $("qr-xlsx").disabled = !k.length;
   $("qr-zip").disabled = !k.length && !UN.length;
-  $("qr-sum").innerHTML = has ? t("qrSum",{ n:k.length, f:NFILES, d:k.filter(r=>r.dup>=0).length, u:UN.length }) : t("qrNone");
+  qrMarkBuyer(k);
+  $("qr-sum").innerHTML = has ? qrSumHtml(k) : t("qrNone");
   $("qr-hint").textContent = has ? tp("qrHint")+" "+tp("qrHint2") : "";
   $("qr-hint").classList.toggle("hidden", !has);
   const wrap = $("qr-wrap");
@@ -3293,6 +3402,8 @@ function draw(){
         if(cd.kind==="money") cls.push("money");
         if(cd.key==="file") cls.push("fc");
         if(cd.key==="dup") cls.push("dp");
+        if(cd.key==="buyer") cls.push("by");
+        if(cd.key==="B") cls.push("bn");
         if(cd.key==="newname"){ cls.push("nn"); tdNew = td; }
         if(g.region) td.style.background = "color-mix(in srgb,#"+bandOf[cd.grp].sub+" 45%,transparent)";
         if(g.editable){
@@ -3459,13 +3570,13 @@ async function qrBuildXlsx(k, un){
   for(const g of REGS) for(let i=1;i<=8;i++) add(g+':'+i,g,i===1?'center':'money',i===1?12:13);
   add('L','tot','money',15); add('M','tot','money',15); add('N','tot','money',15); add('O','tot','money',16); add('P','tot','money',14);
   add('Q','val','center',10); add('R','val','center',13);
-  add('S','obs','text',24); add('page','obs','center',8); add('dup','obs','dup',26); add('newname','obs','text',40);
+  add('S','obs','text',24); add('page','obs','center',8); add('dup','obs','dup',26); add('buyer','obs','dup',38); add('newname','obs','text',40);
   /* sub-cabeçalhos por coluna */
   const subLabel={}; L.doc.forEach((x,i)=>subLabel[['file','A','B','C','D','E','F','G','H'][i]]=x);
   for(const g of REGS) for(let i=1;i<=8;i++) subLabel[g+':'+i]=L.reg[i-1];
   ['L','M','N','O','P'].forEach((c,i)=>subLabel[c]=L.tot[i]);
   ['Q','R'].forEach((c,i)=>subLabel[c]=L.val[i]);
-  ['S','page','dup','newname'].forEach((c,i)=>subLabel[c]=L.obs[i]);
+  ['S','page','dup','newname'].forEach((c,i)=>subLabel[c]=L.obs[i]); subLabel['buyer']=tp('qrColBuyer');
 
   /* linha 1 (bandas) e 2 (sub-cabeçalhos) */
   const merges=[]; const r1=[], r2=[];
@@ -3487,6 +3598,7 @@ async function qrBuildXlsx(k, un){
       const ref=qxCol(c)+R; let cell;
       if(cd.code==='file') cell={ref,v:r.file||'',t:'s',s:S.text};
       else if(cd.code==='page') cell={ref,v:r.page==null?'':String(r.page),t:'s',s:S.center};
+      else if(cd.code==='buyer'){ const d = qrBuyerTxt(r); cell={ref,v:d,t:'s',s:d?S.dup:S.text}; }
       else if(cd.code==='dup'){ const d = r.dup>=0 ? tp("qrDupOf",{n:r.dup+3,f:k[r.dup].file}) : ''; cell={ref,v:d,t:'s',s:d?S.dup:S.text}; }
       else if(cd.code==='newname') cell={ref,v:qrNewName(r.f)||'',t:'s',s:S.text};
       else if(QRREG.test(cd.code)){
@@ -3635,7 +3747,7 @@ async function qrZip(k, un){
 
 async function qrExport(k, un){
   if(!(await need("zip"))){ msg(t("qrLibErr"),"err"); return; }
-  qrMarkDups(k);
+  qrMarkDups(k); qrMarkBuyer(k);
   progOn(tp("qrXlsx"));
   try{
     const blob = await qrBuildXlsx(k, un);
