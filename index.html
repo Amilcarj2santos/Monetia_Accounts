@@ -2739,7 +2739,7 @@ qrR3:"Formato de imagem que este navegador não sabe abrir. Converte para PDF, J
 qrR4:"Páginas sem código QR: {p}. Se forem a continuação de uma fatura, está tudo bem.",
 qrSheet:"Faturas", qrSheetUn:"Avisos",
 qrColNew:"Novo nome do ficheiro", qrZip:"Ficheiros renomeados (ZIP)",
-qrHint2:"A coluna «Novo nome do ficheiro» propõe o novo nome de cada ficheiro: NIF do emitente - mês.ano - tipo - últimos 5 caracteres do n.º do documento - total. Acompanha o que corrigires nas células. As linhas a amarelo têm um NIF de adquirente diferente do das outras faturas: confirma se são deste cliente.",
+qrHint2:"A coluna «Novo nome do ficheiro» propõe o novo nome de cada ficheiro: NIF do emitente - mês.ano - tipo - últimos 7 caracteres do n.º do documento - total. Acompanha o que corrigires nas células. As linhas a amarelo têm um NIF de adquirente diferente do das outras faturas: confirma se são deste cliente.",
 qrZipWork:"A preparar o ZIP…", qrZipOk:"ZIP com {n} ficheiro(s): {s} com aviso no nome (QR ilegível, várias faturas ou dados em falta) e os restantes já com o nome novo.",
 qrPfxBad:"QR ILEGÍVEL", qrPfxMulti:"VÁRIAS FATURAS", qrPfxInc:"DADOS INCOMPLETOS",
 qrSrc:"Tens documentos abertos na grelha. De onde queres ler as faturas?",
@@ -2773,7 +2773,7 @@ qrR3:"An image format this browser cannot open. Convert it to PDF, JPG or PNG.",
 qrR4:"Pages with no QR code: {p}. If they are the continuation of an invoice, all is well.",
 qrSheet:"Invoices", qrSheetUn:"Notices",
 qrColNew:"New file name", qrZip:"Renamed files (ZIP)",
-qrHint2:"The last column proposes a new name for each file: issuer tax number - month.year - type - last 5 characters of the document number - total. It follows whatever you correct in the cells. Rows in yellow have a buyer tax number different from the other invoices: check they belong to this client.",
+qrHint2:"The last column proposes a new name for each file: issuer tax number - month.year - type - last 7 characters of the document number - total. It follows whatever you correct in the cells. Rows in yellow have a buyer tax number different from the other invoices: check they belong to this client.",
 qrZipWork:"Preparing the ZIP…", qrZipOk:"ZIP with {n} file(s): {s} flagged in the name (QR unreadable, several invoices or missing data), the rest already with the new name.",
 qrPfxBad:"QR UNREADABLE", qrPfxMulti:"SEVERAL INVOICES", qrPfxInc:"INCOMPLETE DATA",
 qrSrc:"You have documents open in the grid. Where should the invoices be read from?",
@@ -2807,7 +2807,7 @@ qrR3:"Formato de imagen que este navegador no sabe abrir. Conviértelo a PDF, JP
 qrR4:"Páginas sin código QR: {p}. Si son la continuación de una factura, está todo bien.",
 qrSheet:"Facturas", qrSheetUn:"Avisos",
 qrColNew:"Nuevo nombre del fichero", qrZip:"Ficheros renombrados (ZIP)",
-qrHint2:"La última columna propone el nuevo nombre de cada fichero: NIF del emisor - mes.año - tipo - últimos 5 caracteres del n.º del documento - total. Sigue lo que corrijas en las celdas. Las filas en amarillo tienen un NIF de adquirente distinto al de las demás facturas: confirma si son de este cliente.",
+qrHint2:"La última columna propone el nuevo nombre de cada fichero: NIF del emisor - mes.año - tipo - últimos 7 caracteres del n.º del documento - total. Sigue lo que corrijas en las celdas. Las filas en amarillo tienen un NIF de adquirente distinto al de las demás facturas: confirma si son de este cliente.",
 qrZipWork:"Preparando el ZIP…", qrZipOk:"ZIP con {n} fichero(s): {s} con aviso en el nombre (QR ilegible, varias facturas o datos que faltan) y el resto ya con el nombre nuevo.",
 qrPfxBad:"QR ILEGIBLE", qrPfxMulti:"VARIAS FACTURAS", qrPfxInc:"DATOS INCOMPLETOS",
 qrSrc:"Tienes documentos abiertos en la cuadrícula. ¿De dónde quieres leer las facturas?",
@@ -2838,7 +2838,7 @@ const MAN = {
 <li>A app lê o <b>código QR fiscal</b> que as faturas trazem desde 2022 (NIF do emitente e do adquirente, data, número, ATCUD, bases e IVA de cada taxa e região, total e retenções). Não é OCR: o QR é lido tal como está, por isso funciona com digitalizações.</li>
 <li>Antes de descarregar vês a tabela: podes <b>corrigir qualquer célula</b> e clicar no número de uma linha para a <b>deixar de fora</b>. As faturas <b>repetidas</b> ficam a vermelho.</li>
 <li><b>Descarregar Excel</b> dá uma folha agrupada por espaço fiscal (Continente, Madeira e Açores), uma folha de Legenda e, se houver, uma folha de Avisos com os ficheiros que não se leram.</li>
-<li><b>Ficheiros renomeados (ZIP)</b> devolve as tuas faturas com um nome novo: NIF do emitente - mês.ano - tipo - últimos 5 caracteres do número - total.</li>
+<li><b>Ficheiros renomeados (ZIP)</b> devolve as tuas faturas com um nome novo: NIF do emitente - mês.ano - tipo - últimos 7 caracteres do número - total.</li>
 <li>As bibliotecas que leem as faturas (pdf.js, ZXing, jsQR e JSZip) estão dentro da própria app; não vêm da internet. As faturas são abertas <b>só no teu navegador</b>: nada é enviado.</li>
 </ul>`,
  en:`<div class="mh">10 · Invoices (QR) → Excel</div>
@@ -2847,7 +2847,7 @@ const MAN = {
 <li>The app reads the <b>tax QR code</b> printed on invoices since 2022 (issuer and buyer tax numbers, date, number, ATCUD, bases and VAT for each rate and region, total and withholding). It is not OCR: the QR is read as it is, so it works with scans.</li>
 <li>Before downloading you see the table: you can <b>fix any cell</b> and click a row number to <b>leave it out</b>. <b>Repeated</b> invoices are shown in red.</li>
 <li><b>Download Excel</b> gives a sheet grouped by tax region (Mainland, Madeira and Azores), a Key sheet and, if there are any, a Notices sheet with the files that could not be read.</li>
-<li><b>Renamed files (ZIP)</b> gives your invoices back with a new name: issuer tax number - month.year - type - last 5 characters of the number - total.</li>
+<li><b>Renamed files (ZIP)</b> gives your invoices back with a new name: issuer tax number - month.year - type - last 7 characters of the number - total.</li>
 <li>The libraries that read the invoices (pdf.js, ZXing, jsQR and JSZip) are inside the app itself; they do not come from the internet. The invoices are opened <b>only in your browser</b>: nothing is sent.</li>
 </ul>`,
  es:`<div class="mh">10 · Facturas (QR) → Excel</div>
@@ -2856,7 +2856,7 @@ const MAN = {
 <li>La app lee el <b>código QR fiscal</b> que llevan las facturas desde 2022 (NIF del emisor y del adquirente, fecha, número, ATCUD, bases e IVA de cada tipo y región, total y retenciones). No es OCR: el QR se lee tal cual, por eso funciona con escaneos.</li>
 <li>Antes de descargar ves la tabla: puedes <b>corregir cualquier celda</b> y hacer clic en el número de una fila para <b>dejarla fuera</b>. Las facturas <b>repetidas</b> salen en rojo.</li>
 <li><b>Descargar Excel</b> da una hoja agrupada por espacio fiscal (Continente, Madeira y Azores), una hoja de Leyenda y, si los hay, una hoja de Avisos con los ficheros que no se pudieron leer.</li>
-<li><b>Ficheros renombrados (ZIP)</b> te devuelve las facturas con un nombre nuevo: NIF del emisor - mes.año - tipo - últimos 5 caracteres del número - total.</li>
+<li><b>Ficheros renombrados (ZIP)</b> te devuelve las facturas con un nombre nuevo: NIF del emisor - mes.año - tipo - últimos 7 caracteres del número - total.</li>
 <li>Las librerías que leen las facturas (pdf.js, ZXing, jsQR y JSZip) están dentro de la propia app; no vienen de internet. Las facturas se abren <b>solo en tu navegador</b>: no se envía nada.</li>
 </ul>`
 };
@@ -3208,7 +3208,7 @@ function qrOutCount(list){ let n = 0; for(const r of list) n = Math.max(n, qrBlo
 function qrRegions(list){ const g = ['con','mad','aco']; for(let i=1;i<=qrOutCount(list);i++) g.push('out'+i); return g; }
 const QRREG = /^(con|mad|aco|out[1-3]):(\d)$/;
 
-/* novo nome: NIF emitente - mês.ano - tipo - 5 últimos caracteres do n.º do documento
+/* novo nome: NIF emitente - mês.ano - tipo - 7 últimos caracteres do n.º do documento
    (só os caracteres proibidos num nome de ficheiro viram «.»; letras, espaços e o resto
    ficam como estão; se faltarem caracteres, acrescentam-se zeros à frente) - total. */
 function qrNewName(f){
@@ -3218,7 +3218,7 @@ function qrNewName(f){
   if(!A || !D || !G || !/^\d{8}$/.test(F) || !/^-?\d+(\.\d+)?$/.test(O)) return "";
   const mes = F.slice(4,6)+"."+F.slice(0,4);
   const ILL = /[\\\/:*?"<>|\u0000-\u001f]/;
-  const id = Array.from(G).slice(-5).map(c=>ILL.test(c)?".":c).join("").padStart(5,"0");
+  const id = Array.from(G).slice(-7).map(c=>ILL.test(c)?".":c).join("").padStart(7,"0");
   const tot = String(parseFloat(O)).replace(".",",");
   return [A, mes, D, id, tot].join(" - ");
 }
