@@ -1,11 +1,15 @@
 Librerías que usa Monetia Accounts. Van dentro de la app para que no dependa de internet.
-No cambies los nombres de los ficheros.
+No cambies los nombres de los ficheros ni de las carpetas.
 
-xlsx.full.min.js    SheetJS 0.18.5      (Apache-2.0)  leer Excel
-exceljs.min.js      ExcelJS 4.4.0       (MIT)         escribir Excel con formato
-pdf.min.js          pdf.js 3.11.174     (Apache-2.0)  abrir PDF
-pdf.worker.min.js   pdf.js 3.11.174     (Apache-2.0)  motor de pdf.js
-zxing-reader.js     zxing-wasm 3.1.9    (MIT)         lector de QR principal
-zxing_reader.wasm   ZXing-C++           (Apache-2.0)  motor del lector de QR
-jsQR.js             jsQR 1.4.0          (Apache-2.0)  lector de QR de reserva
-jszip.min.js        JSZip 3.10.1        (MIT)         crear ZIP y Excel
+xlsx.full.min.js          SheetJS 0.20.3      (Apache-2.0)  leer Excel
+exceljs.min.js            ExcelJS 4.4.0       (MIT)         escribir Excel con formato
+pdfjs/pdf.min.js          pdf.js 6.5.438      (Apache-2.0)  abrir PDF
+pdfjs/pdf.worker.min.js   pdf.js 6.5.438      (Apache-2.0)  motor de pdf.js
+pdfjs/wasm/               pdf.js 6.5.438                    descodificadores de imagen de pdf.js (JBIG2, JPEG 2000, color)
+zxing-reader.js           zxing-wasm 3.1.9    (MIT)         lector de QR principal
+zxing_reader.wasm         ZXing-C++           (Apache-2.0)  motor del lector de QR
+jsQR.js                   jsQR 1.4.0          (Apache-2.0)  lector de QR de reserva
+jszip.min.js              JSZip 3.10.1        (MIT)         crear ZIP y Excel
+
+Revisado el 19/12/2026 contra la base de avisos de seguridad de npm: sin avisos abiertos en estas versiones.
+Ya no se usan y se pueden borrar del repositorio: vendor/pdf.min.js y vendor/pdf.worker.min.js (pdf.js 3.11.174).
